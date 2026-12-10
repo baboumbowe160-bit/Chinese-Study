@@ -395,6 +395,13 @@
     if (a.qs) return ((st.got || []).length) + " of " + a.qs.reduce((n, g) => n + g.items.length, 0) + " questions right";
     return "Not started";
   }
+  function frac(a) {
+    const st = classState[a.id] || {};
+    if (a.chars) return [(st.ticks || []).length, a.chars.length];
+    if (a.qs) return [(st.got || []).length, a.qs.reduce((n, g) => n + g.items.length, 0)];
+    return [0, 0];
+  }
+  function todoCount() { classState = store.get("classState", {}); return CLASS.map(view).filter(x => !x.done && !x.newcomer).length; }
   function render() {
     classState = store.get("classState", {});   // the Write tab may have ticked characters
     const q = $("aq").value.trim().toLowerCase();
@@ -499,7 +506,7 @@
   $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) userHideViewer(); });
 
   render();
-  window.CSAssign = { render: () => render(), next: nextUp, progress, courseName,
+  window.CSAssign = { render: () => render(), next: nextUp, progress, frac, todo: todoCount, courseName,
     open: id => { if (window.CSTab) CSTab("a"); setTimeout(() => openView(id), 30); },
     home: () => { if (viewId !== null) closeView(); else window.scrollTo({ top: 0, behavior: "smooth" }); } };
 })();

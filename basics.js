@@ -157,9 +157,10 @@
       return b;
     };
     let n = 0;
-    GROUPS.forEach(([title, sub, items]) => {
-      p.append(el("h3", "b-grp", title), el("p", "b-grpsub", sub));
-      const g = el("div", "b-hub one");
+    GROUPS.forEach(([title, sub, items], gi) => {
+      const hd = el("h3", "b-grp"); hd.append(el("span", "b-gn", String(gi + 1)), title.replace(/^\d · /, ""));
+      p.append(hd, el("p", "b-grpsub", sub));
+      const g = el("div", "b-hub one gc" + gi);
       items.forEach(it => g.append(row(it, n++)));
       p.append(g);
     });
