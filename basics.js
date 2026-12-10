@@ -174,12 +174,24 @@
     p.append(el("h3", "b-grp", "Character of the day"), cod);
   }
   const SHORT = { sounds: "Sounds", numbers: "Numbers", lucky: "Lucky numbers", strokes: "Strokes", radicals: "Radicals", pictures: "Pictures", phrases: "Phrases", qwords: "Questions", rhymes: "Rhymes", riddles: "Riddles", games: "Games", book: "Book lists", wb: "Workbook" };
+  const TAGS = { sounds: "The letters and the 4 tones – your first step", numbers: "零 to 万 – and how to say any number", lucky: "Numbers that sound like words", strokes: "The building blocks of every character", radicals: "214 parts that unlock new characters", pictures: "Drawings that became characters", phrases: "Say it in class and in daily life", qwords: "Ask questions and count things", rhymes: "Chants, poems and tongue twisters", riddles: "Guess the thing – or the character", games: "Play to remember", book: "Every word list from the back of the book", wb: "Exercises from the HSK 1 Workbook", name: "Your own Chinese name", dates: "Say any date, time or birthday", words: "Build your own words and sentences" };
+  const BAN = [["#ec2f35", "#a8101b"], ["#f0b93a", "#c4840f", 1], ["#c42a5a", "#7e1033"], ["#d9722a", "#9a4310"], ["#e0503a", "#a02a14"]];
+  const GROUP_OF = { sounds: 0, strokes: 0, numbers: 0, radicals: 1, pictures: 1, lucky: 1, phrases: 2, qwords: 2, words: 2, dates: 2, name: 2, book: 3, wb: 3, rhymes: 4, riddles: 4, games: 4 };
+  // a big coloured banner for every topic page (shared with the Use tools)
+  function banner(id, title, zh, backLabel, onBack) {
+    const [c1, c2, gold] = BAN[GROUP_OF[id] != null ? GROUP_OF[id] : 0];
+    const ban = el("div", "tban" + (gold ? " gold" : "")); ban.style.setProperty("--b1", c1); ban.style.setProperty("--b2", c2);
+    const wm = el("span", "tbwm", zh); wm.setAttribute("aria-hidden", "true");
+    const back = el("button", "tbback", "‹ " + backLabel); back.onclick = onBack;
+    const row = el("div", "tbrow"); const seal = el("span", "tbseal", zh);
+    const tx = el("div", "tbtx"); tx.append(el("h2", null, title), el("p", null, TAGS[id] || ""));
+    row.append(seal, tx); ban.append(wm, back, row);
+    return ban;
+  }
   function header(title, zh) {
+    const frag = document.createDocumentFragment();
+    frag.append(banner(curSec, title, zh, "Learn", () => go("hub")));
     const wrap = el("div", "b-head");
-    const h = el("div", "b-headrow");
-    const back = el("button", "ghost b-back", "‹ All topics"); back.onclick = () => go("hub");
-    const t = el("h2", null); t.innerHTML = '<span class="b-hz"></span>'; t.firstChild.textContent = zh; t.append(" " + title);
-    h.append(back, t);
     // jump straight to any other topic
     const bar = el("div", "topicbar"); bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "Topics");
     SECTIONS.forEach(([id, ch]) => {
@@ -187,10 +199,12 @@
       if (id === curSec) b.setAttribute("aria-current", "page");
       b.onclick = () => go(id); bar.append(b);
     });
-    wrap.append(h, bar);
+    wrap.append(bar);
     setTimeout(() => { const on = bar.querySelector(".on"); if (on) bar.scrollLeft = on.offsetLeft - bar.clientWidth / 2 + on.clientWidth / 2; }, 0);
-    return wrap;
+    frag.append(wrap);
+    return frag;
   }
+  window.CSBanner = banner;
   // previous / next topic at the bottom of every page
   function footer(id) {
     const i = SECTIONS.findIndex(s => s[0] === id); if (i < 0) return;
