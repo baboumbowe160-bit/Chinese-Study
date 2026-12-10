@@ -382,6 +382,19 @@
   }
   function showList() { const was = viewId; viewId = null; render(); const el2 = was && document.getElementById("acard-" + was); if (el2) el2.scrollIntoView({ block: "center" }); }
   function closeView() { if (!(window.CSNav && CSNav.done(viewNav))) { viewNav = null; showList(); } }
+  // the most recent class assignment that is not finished yet
+  function nextUp() {
+    classState = store.get("classState", {});
+    const ok = CLASS.map(view).filter(x => !x.done && !x.newcomer && !(x.qs && (classState[x.id] || {}).done));
+    ok.sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")) || (y.n || 0) - (x.n || 0));
+    return ok[0] || null;
+  }
+  function progress(a) {
+    const st = classState[a.id] || {};
+    if (a.chars) return ((st.ticks || []).length) + " of " + a.chars.length + " words written";
+    if (a.qs) return ((st.got || []).length) + " of " + a.qs.reduce((n, g) => n + g.items.length, 0) + " questions right";
+    return "Not started";
+  }
   function render() {
     classState = store.get("classState", {});   // the Write tab may have ticked characters
     const q = $("aq").value.trim().toLowerCase();
@@ -400,6 +413,18 @@
     const inCourse = a => course === "all" || a.course === course;
     const cls = CLASS.map(view).filter(inCourse).filter(match).sort((x, y) => (x.course || "").localeCompare(y.course || "") || (x.n || 0) - (y.n || 0));
     const mine = list.filter(inCourse).filter(match).sort((x, y) => y.n - x.n);
+    if (!q && course === "all") {
+      const nx = nextUp();
+      const g = document.createElement("p"); g.className = "ahow";
+      g.innerHTML = "Tap an assignment to open it. For writing homework, tap each word to practise it, then tick it when you have written it <b>18 times</b>.";
+      box.appendChild(g);
+      if (nx) {
+        const n = document.createElement("button"); n.className = "anext";
+        n.innerHTML = '<span class="anl">Do this next</span><b></b><span class="ans"></span>';
+        n.children[1].textContent = nx.title; n.children[2].textContent = courseName(nx.course) + " · " + progress(nx);
+        n.onclick = () => openView(nx.id); box.appendChild(n);
+      }
+    }
     const section = (title, items, empty) => {
       const h = document.createElement("h3"); h.className = "asec"; h.textContent = title; box.appendChild(h);
       if (!items.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = empty; box.appendChild(p); return; }
@@ -474,5 +499,7 @@
   $("viewer").addEventListener("click", e => { if (e.target === $("viewer")) userHideViewer(); });
 
   render();
-  window.CSAssign = { render: () => render() };
+  window.CSAssign = { render: () => render(), next: nextUp, progress, courseName,
+    open: id => { if (window.CSTab) CSTab("a"); setTimeout(() => openView(id), 30); },
+    home: () => { if (viewId !== null) closeView(); else window.scrollTo({ top: 0, behavior: "smooth" }); } };
 })();

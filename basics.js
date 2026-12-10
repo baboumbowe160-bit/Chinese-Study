@@ -135,11 +135,34 @@
     ["book", "书", "From the book", "Every word list at the back of the book (p.120–129) – practise and quiz"],
     ["wb", "练", "Workbook", "Lessons 1–15 + model test from the HSK 1 Workbook – tap, listen, check"],
   ];
+  // The topics, in groups with a plain heading each. "use" topics open in the Use tools page.
+  const GROUPS = [
+    ["1 · Start here", "New to Chinese? Do these first, in this order.", [["sounds"], ["strokes"], ["numbers"]]],
+    ["2 · Understand characters", "How characters are built.", [["radicals"], ["pictures"], ["lucky"]]],
+    ["3 · Speak and use it", "Sentences you can use straight away.", [["phrases"], ["qwords"], ["use", "words", "词", "Word lab", "Build your own words and sentences"], ["use", "dates", "日", "Dates & time", "Calendar, days, months, the clock and your birthday"], ["use", "name", "名", "My Chinese name", "Get a name and surname that suits you"]]],
+    ["4 · Your book", "Words from your textbook and workbook.", [["book"], ["wb"]]],
+    ["5 · Just for fun", "Easy ways to practise.", [["rhymes"], ["riddles"], ["games"]]],
+  ];
   function hub() {
     const p = $("bpane"); p.innerHTML = "";
     const intro = el("div", "b-intro");
-    intro.append(el("h2", null, "Chinese from zero"), el("p", null, "Chinese has no alphabet. Each character is a syllable with a meaning, built from strokes and smaller parts. Start with the sounds, then learn how characters are built."));
+    intro.append(el("h2", null, "Learn"), el("p", null, "Pick a topic. New to Chinese? Start with Sounds."));
     p.append(intro);
+    const row = ([id, uid, ch0, name0, sub0], n) => {
+      const sec = SECTIONS.find(x => x[0] === id);
+      const [ch, name, sub] = id === "use" ? [ch0, name0, sub0] : sec.slice(1);
+      const b = el("button", "b-tile t" + (n % 8));
+      b.append(el("span", "b-tch", ch), el("span", "b-tname", name), el("span", "b-tsub", sub));
+      b.onclick = () => { if (id === "use") { if (window.CSTab) CSTab("u"); if (window.CSUse) CSUse.go(uid); } else go(id); };
+      return b;
+    };
+    let n = 0;
+    GROUPS.forEach(([title, sub, items]) => {
+      p.append(el("h3", "b-grp", title), el("p", "b-grpsub", sub));
+      const g = el("div", "b-hub one");
+      items.forEach(it => g.append(row(it, n++)));
+      p.append(g);
+    });
     // character of the day – a picture character that changes every day
     const now = new Date(), day = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
     const [c, py, m, emo, story, art] = B.picto[day % B.picto.length];
@@ -147,14 +170,7 @@
     const left = el("div", "cod-art"); left.append(sketch(art), el("span", "emo-badge", emo));
     const mid = el("div", "cod-t"); mid.append(el("span", "cod-l", "Character of the day"), el("span", "cod-c", c), el("span", "cod-m", py + " · " + m));
     cod.append(left, mid); cod.onclick = () => openSheet({ c, py, mean: m + "  " + emo, story, art, emo });
-    p.append(cod);
-    const g = el("div", "b-hub");
-    SECTIONS.forEach(([id, ch, name, sub], i) => {
-      const b = el("button", "b-tile t" + i);
-      const s = el("span", "b-tch", ch); const t = el("span", "b-tname", name); const d = el("span", "b-tsub", sub);
-      b.append(s, t, d); b.onclick = () => go(id); g.append(b);
-    });
-    p.append(g);
+    p.append(el("h3", "b-grp", "Character of the day"), cod);
   }
   const SHORT = { sounds: "Sounds", numbers: "Numbers", lucky: "Lucky numbers", strokes: "Strokes", radicals: "Radicals", pictures: "Pictures", phrases: "Phrases", qwords: "Questions", rhymes: "Rhymes", riddles: "Riddles", games: "Games", book: "Book lists", wb: "Workbook" };
   function header(title, zh) {

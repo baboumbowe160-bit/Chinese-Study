@@ -118,7 +118,7 @@
   }
   function finish() {
     store.set("welcomed", true); userClose();
-    setTimeout(() => { const t = document.getElementById("tBasics"); if (t) t.click(); }, 120);
+    setTimeout(() => { const t = document.getElementById("tHome"); if (t) t.click(); }, 120);
   }
 
   /* ---------- profile panel ---------- */

@@ -584,8 +584,9 @@
   function showTab(t) {
     curTab = t;
     store.set("tab", t);
-    const map = { b: ["tBasics", "paneB"], p: ["tPractice", "paneP"], u: ["tUse", "paneU"], a: ["tAssign", "paneA"] };
-    Object.entries(map).forEach(([k, [tab, pane]]) => { $(tab).setAttribute("aria-selected", String(k === t)); $(pane).hidden = k !== t; });
+    const map = { h: ["tHome", "paneH"], b: ["tBasics", "paneB"], p: ["tPractice", "paneP"], u: ["tUse", "paneU"], a: ["tAssign", "paneA"] };
+    Object.entries(map).forEach(([k, [tab, pane]]) => { $(tab).setAttribute("aria-selected", String(k === t || (k === "b" && t === "u"))); $(pane).hidden = k !== t; });   // the Use tools live under Learn
+    if (t === "h" && window.CSHome) try { CSHome.render(); } catch (e) {}
     $("tipsP").hidden = t !== "p";
     window.scrollTo(0, 0);
     if (t !== "b" && window.CSBasics && CSBasics.stop) CSBasics.stop();
@@ -600,6 +601,7 @@
     if (prev === t) {
       if (t === "b" && window.CSBasics) return CSBasics.home();
       if (t === "u" && window.CSUse) return CSUse.home();
+      if (t === "a" && window.CSAssign && CSAssign.home) return CSAssign.home();
       return window.scrollTo({ top: 0, behavior: "smooth" });
     }
     if (prev && prev !== t && window.CSNav) CSNav.push(() => showTab(prev), "tab");
@@ -608,6 +610,8 @@
   $("tPractice").onclick = () => userTab("p");
   $("tAssign").onclick = () => userTab("a");
   $("tBasics").onclick = () => userTab("b");
+  $("tHome").onclick = () => userTab("h");
+  window.CSTab = userTab;
   $("tUse").onclick = () => userTab("u");
   window.CS = { say: (text, btn) => play(text, false, btn) };
   // open a list (and a word in it) in the Write tab – used by Homework
@@ -729,5 +733,5 @@
   function renderAll() { renderSets(); renderWords(); renderWord(); }
   renderAll();
   lastW = $("box").clientWidth;
-  showTab(["a", "b", "u", "p"].includes(store.get("tab", "b")) ? store.get("tab", "b") : "b");
+  showTab("h");   // always open on Home: it says what to do next
 })();

@@ -27,18 +27,23 @@
 
 
 
-  <div id="paneP" class="pane">
+  <div id="paneH" class="pane" hidden><div id="hpane" class="bpane"></div></div>
+
+  <div id="paneP" class="pane" hidden>
   <div class="count" id="count"></div>
   <section class="search" aria-label="Search words">
     <input id="q" type="search" placeholder="Search: 你好, nihao, hello…" autocomplete="off" enterkeyhint="search">
     <div class="results" id="results" hidden></div>
   </section>
 
+  <ol class="howto" aria-label="How to practise"><li><b>1</b> Choose a lesson</li><li><b>2</b> Choose a word</li><li><b>3</b> Watch, trace, then test</li></ol>
+
+  <details class="anyd" id="anyD"><summary>Practise any other character or word</summary>
   <form class="anychar" id="anyForm" autocomplete="off">
-    <label for="anyIn">Practise any character or word</label>
+    <label for="anyIn">Type a character or word</label>
     <div class="arow"><input id="anyIn" lang="zh" maxlength="8" placeholder="Type e.g. 爱 or 学习"><button class="primarybtn small" type="submit">Practise</button></div>
     <p class="hint" id="anyMsg"></p>
-  </form>
+  </form></details>
 
   <section aria-label="Lessons">
     <p class="label">Lesson</p>
@@ -155,11 +160,11 @@
     </form>
     <div id="aList" class="alist"></div>
     <p class="hint">Tip: tap the speaker next to any Chinese line to hear it. Add photos of your written work inside each assignment.</p>
-    <p class="appver">App version 93 · 2 Nov 2026</p>
+    <p class="appver">App version 94 · 10 Dec 2026</p>
   </div>
 
   <section class="tips" id="tipsP">
-    <p class="appver">App version 93 · 2 Nov 2026</p>
+    <p class="appver">App version 94 · 10 Dec 2026</p>
     <p><b>How to practise:</b> Watch first. Then use Next stroke and copy each stroke on paper. Trace with your finger, then Test without help.</p>
     <p>A green dot means you passed the test for that word with 3 mistakes or fewer.</p>
     <p id="installtip">To install: open the Chrome menu ⋮ and tap <b>Install app</b> or <b>Add to Home screen</b>.</p>
@@ -169,10 +174,11 @@
 </div>
 
 <nav class="dock" role="tablist" aria-label="Sections">
-  <button role="tab" id="tBasics" aria-selected="false"><span class="stamp">学</span><span class="dl">Learn</span></button>
-  <button role="tab" id="tPractice" aria-selected="false"><span class="stamp">写</span><span class="dl">Write</span></button>
-  <button role="tab" id="tUse" aria-selected="false"><span class="stamp">用</span><span class="dl">Use</span></button>
+  <button role="tab" id="tHome" aria-selected="false"><span class="stamp">家</span><span class="dl">Home</span></button>
   <button role="tab" id="tAssign" aria-selected="false"><span class="stamp">作</span><span class="dl">Homework</span></button>
+  <button role="tab" id="tPractice" aria-selected="false"><span class="stamp">写</span><span class="dl">Practise</span></button>
+  <button role="tab" id="tBasics" aria-selected="false"><span class="stamp">学</span><span class="dl">Learn</span></button>
+  <button id="tUse" hidden aria-hidden="true" tabindex="-1"></button>
 </nav>
 <div id="ob" class="ob" hidden role="dialog" aria-modal="true" aria-label="Welcome"><div class="ob-box" id="obBox"></div></div>
 <div id="bsheet" class="bsheet" hidden role="dialog" aria-modal="true" aria-label="Character"><div class="bsheet-in"><button id="bsheetClose" class="ghost bsheet-x" aria-label="Close">✕</button><div id="bsheetBody"></div></div></div>
@@ -206,6 +212,7 @@
 <script src="tools-audio.js"></script>
 <script src="say-data.js"></script>
 <script src="tools.js"></script>
+<script src="home.js"></script>
 <script src="welcome.js"></script>
 </body>
 </html>

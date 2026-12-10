@@ -843,3 +843,30 @@ p.sp-t{margin:10px 0 4px;font-weight:700;font-size:.92rem}
 .radmore summary{cursor:pointer;font-weight:700;font-size:.85rem;color:var(--muted);padding:8px 0}
 .exc.bk{position:relative;border-color:var(--gold,#d4a017);background:#fffaf0}
 .exc.bk::after{content:"📗";position:absolute;top:2px;right:4px;font-size:.6rem}
+
+/* ---- v94: simpler, clearer navigation ---- */
+.hnext{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:16px 18px;margin:4px 0 14px;background:linear-gradient(135deg,#c8161d,#a30f15);color:#fff8f0;box-shadow:0 3px 0 #7d0b10;cursor:pointer;font:inherit}
+.hnext b{display:block;font-size:1.12rem;margin:4px 0 2px;color:#fff}
+.hnext .hnl{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#ffd98a;font-weight:700}
+.hnext .hns{display:block;font-size:.82rem;color:#ffe9e2}
+.hnext .hgo{display:inline-block;margin-top:10px;background:#fff;color:#a30f15;font-weight:700;border-radius:999px;padding:6px 14px;font-size:.85rem}
+.hbig .b-tile{min-height:0}
+.hguide{margin:18px 0 10px;border:1px solid var(--line);border-radius:14px;background:#fffdfb;padding:4px 14px 12px}
+.hguide summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--seal)}
+.hguide ol{margin:4px 0 10px;padding-left:20px;line-height:1.5}
+.hguide li{margin:5px 0}
+.hsearch{width:100%;margin:6px 0 12px;padding:12px;text-align:center}
+.b-grp{font-size:1.05rem;margin:22px 0 2px;color:var(--ink)}
+.b-grpsub{margin:0 0 8px;font-size:.84rem;color:var(--muted)}
+.b-hub.one{gap:8px}
+.howto{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:10px 0 6px;padding:0;font-size:.86rem;color:var(--muted)}
+.howto li{display:flex;align-items:center;gap:6px}
+.howto b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--seal);color:#fff;font-size:.78rem}
+.anyd{margin:4px 0 10px;border:1px solid var(--line);border-radius:12px;background:#fffdfb;padding:2px 12px}
+.anyd summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--seal);font-size:.9rem}
+.anyd .anychar{border:0;box-shadow:none;margin:0;padding:0 0 10px;background:none}
+.ahow{margin:2px 0 12px;font-size:.9rem;color:var(--muted);line-height:1.45}
+.anext{display:block;width:100%;text-align:left;border:2px solid var(--seal);background:#fff4f2;border-radius:14px;padding:12px 14px;margin:0 0 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.anext .anl{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--seal);font-weight:700}
+.anext b{display:block;margin:3px 0 1px}
+.anext .ans{font-size:.82rem;color:var(--muted)}
