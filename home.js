@@ -67,6 +67,12 @@
     });
     p.append(g);
 
+    // HSK 2
+    const h2 = el("button", "hsearch");
+    h2.append(el("span", "hsi", "二"), el("span", null, "HSK 2 book"), el("small", null, "All 15 lessons: listen, write, quiz"));
+    h2.onclick = () => { tab("b"); setTimeout(() => window.CSBasics && CSBasics.go("hsk2"), 30); };
+    p.append(h2);
+
     // search
     const sr = el("button", "hsearch");
     sr.append(el("span", "hsi", "🔎"), el("span", null, "Look up a word"), el("small", null, "Chinese, pinyin or English"));

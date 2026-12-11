@@ -31,6 +31,7 @@
       for (let L = Math.min(5, s.length - i); L >= 1; L--) {
         const w = s.slice(i, i + L).join(""), src = srcFor(w);
         if (src) { out.push(src); i += L; done = true; break; }
+        if (window.HSK2SAY && HSK2SAY[w]) { HSK2SAY[w].forEach(k => out.push("audio/py/" + k + ".mp3")); i += L; done = true; break; }
       }
       if (!done) {
         const k = window.CHARPY && CHARPY[s[i]];

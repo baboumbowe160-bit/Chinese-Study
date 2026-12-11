@@ -37,7 +37,7 @@
     const strip = $("sets"); strip.innerHTML = "";
     ALL.forEach((s, i) => {
       const b = document.createElement("button");
-      b.textContent = s[0] === "WB" ? "Workbook" : s[0] === "S" ? "Supplementary" : s[0].startsWith("WS") ? "Worksheet " + s[0].slice(2) : s[0][0] === "B" ? "Book " + ({ BV: "words", BP: "names+", BO: "old→new", BS: "extra", BC: "characters", BR: "radicals" }[s[0]] || "") : s[0] === "HN" ? "New students" : s[0][0] === "C" ? "Class " + (s[0].slice(1) || "1") : s[0][0] === "H" ? "Homework " + s[0].slice(1) : s[0] === "M" ? "Mine" : s[0] === "A" ? "＋ Added" : "L" + s[0];
+      b.textContent = s[0] === "WB" ? "Workbook" : s[0] === "S" ? "Supplementary" : s[0].startsWith("WS") ? "Worksheet " + s[0].slice(2) : s[0][0] === "B" ? "Book " + ({ BV: "words", BP: "names+", BO: "old→new", BS: "extra", BC: "characters", BR: "radicals" }[s[0]] || "") : s[0] === "HN" ? "New students" : s[0][0] === "C" ? "Class " + (s[0].slice(1) || "1") : s[0][0] === "H" ? "Homework " + s[0].slice(1) : s[0] === "M" ? "Mine" : s[0] === "A" ? "＋ Added" : s[0] === "KS" ? "HSK2 extra" : s[0][0] === "K" ? "HSK2 · L" + s[0].slice(1) : "L" + s[0];
       b.setAttribute("aria-pressed", String(i === setIdx));
       b.onclick = () => { setIdx = i; wordIdx = 0; charIdx = 0; store.set("set", i); renderAll(); };
       strip.appendChild(b);
@@ -48,6 +48,8 @@
     $("settitle").append(b, document.createTextNode(s[2]));
     const PAGES = { 1: 2, 2: 8, 3: 14, 4: 22, 5: 30, 6: 40, 7: 48, 8: 56, 9: 64, 10: 72, 11: 82, 12: 90, 13: 98, 14: 104, 15: 112 };
     if (PAGES[s[0]]) $("settitle").append(el("span", "bookref", "Textbook p. " + PAGES[s[0]]));
+    if (s[0][0] === "K" && s[0] !== "KS") $("settitle").append(el("span", "bookref", "HSK Standard Course 2 · Lesson " + s[0].slice(1) + " · Textbook p. " + [1, 9, 17, 25, 33, 41, 49, 57, 65, 73, 81, 89, 97, 105, 113][+s[0].slice(1) - 1]));
+    if (s[0] === "KS") $("settitle").append(el("span", "bookref", "HSK Standard Course 2 · supplementary vocabulary"));
     if (s[0][0] === "C") $("settitle").append(el("span", "bookref", "From the class board"));
     if (s[0][0] === "B") $("settitle").append(el("span", "bookref", "HSK Standard Course 1 · reference pages at the back of the book"));
     if (s[0][0] === "H") { const A = (window.CLASS_ASSIGNMENTS || []).find(x => x.set === s[0]); $("settitle").append(el("span", "bookref", (s[0] === "HN" ? "Chinese 3 · for new students · Lessons 1–7" : "Chinese 3 homework " + s[0].slice(1)) + (A && A.date ? " · " + new Date(A.date + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "") + " · write each " + (s[0] === "HN" ? "word " : "character ") + ((A && A.times) || 18) + " times")); }
@@ -527,7 +529,7 @@
 
   /* ---- Search across every lesson ---- */
   const plain = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/ü/g, "v").replace(/[\s'’·-]/g, "");
-  function setName(s) { return s[0] === "S" ? "Supplementary" : s[0][0] === "B" ? "Book" : s[0][0] === "H" ? "Homework" : s[0][0] === "C" ? "Class" : s[0] === "M" ? "Mine" : s[0] === "A" ? "Added" : "L" + s[0]; }
+  function setName(s) { return s[0] === "S" ? "Supplementary" : s[0][0] === "B" ? "Book" : s[0][0] === "H" ? "Homework" : s[0][0] === "C" ? "Class" : s[0] === "M" ? "Mine" : s[0] === "A" ? "Added" : s[0][0] === "K" ? "HSK 2" : "L" + s[0]; }
   function doSearch() {
     const raw = $("q").value.trim(), box = $("results");
     if (!raw) { box.hidden = true; box.innerHTML = ""; return; }
