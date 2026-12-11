@@ -86,7 +86,7 @@ body{background-color:#fbefe3;
 .b-hub.one .b-tile::after{display:none}
 .b-hub.one .b-tch{width:50px;height:50px;border:0;border-radius:13px;font-size:1.95rem;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));box-shadow:0 3px 8px rgba(0,0,0,.18);margin:0}
 .b-hub.one .b-tname{font-size:1.04rem}
-.gc0 .b-tile{--c:#c8161d}.gc1 .b-tile{--c:#c4840f}.gc2 .b-tile{--c:#b0245a}.gc3 .b-tile{--c:#b8561a}.gc4 .b-tile{--c:#d4491f}
+.gc0 .b-tile{--c:#c8161d}.gc1 .b-tile{--c:#c4840f}.gc2 .b-tile{--c:#b0245a}.gc3 .b-tile{--c:#b8561a}.gc4 .b-tile{--c:#d4491f}.gc5 .b-tile{--c:#c23a5c}
 
 /* ---------- shared polish ---------- */
 .primarybtn{background:linear-gradient(145deg,#e8323a,#a40f1a);box-shadow:0 3px 0 #7d0b10}
@@ -161,3 +161,32 @@ body{background-color:#fbefe3;
 .bigrow .bp{grid-area:p;color:var(--seal);font-size:.85rem}
 .bigrow .bv{grid-area:v;font-weight:700;font-size:.88rem;text-align:right}
 .bigrow .be{grid-area:e;font-size:.78rem;color:var(--muted)}
+
+/* ===== v98 · Maths & Money pages ===== */
+.nu-wrap{overflow-x:auto;margin:8px 0 12px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--gold-lo)}
+.nu-tab{width:100%;border-collapse:collapse;font-size:.95rem;background:#fffaf0}
+.nu-tab th{background:linear-gradient(135deg,#c8161d,#9b0f1c);color:#fff3cf;text-align:left;padding:8px 10px;font-weight:700;white-space:nowrap}
+.nu-tab td{padding:8px 10px;border-top:1px dashed #e6cf94;vertical-align:middle}
+.nu-ex{display:flex;align-items:center;gap:6px;font-size:1.1rem;font-weight:700;white-space:nowrap}
+.nu-tip{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,#fff3cf,#ffe6a8);box-shadow:inset 0 0 0 1.5px var(--gold-lo);font-size:.95rem;line-height:1.45}
+.nu-mt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.nu-chip{border:0;border-radius:12px;padding:8px 4px;background:linear-gradient(160deg,#fff8e4,#ffeab4);box-shadow:inset 0 0 0 1.5px var(--gold-lo),0 2px 0 #d9b25a;cursor:pointer;font:inherit;color:#8b0f19;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nu-chip small{font-size:.72rem;color:#8a6a1e}.nu-chip b{font-size:1.15rem}
+.nu-chip:active,.nu-chip.on{transform:translateY(2px);background:linear-gradient(160deg,#ffd9a0,#ffc864)}
+@media(min-width:520px){.nu-mt{grid-template-columns:repeat(5,1fr)}}
+.nu-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.nu-row input,.nu-row select{flex:1;min-width:0;padding:11px 12px;font:inherit;font-size:1.1rem;border-radius:12px;border:1.5px solid var(--gold-lo);background:#fffdf6;color:var(--ink)}
+.nu-out{margin:6px 0}
+.nu-exs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nu-ch{border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;background:#fff0c2;color:#8b0f19;box-shadow:inset 0 0 0 1.5px var(--gold-lo);cursor:pointer;white-space:nowrap}
+.nu-ch:active{transform:translateY(1px)}
+.nu-warn{padding:10px 12px;border-radius:12px;background:#ffe3e0;color:#9b0f1c;font-weight:600}
+.nu-ok{padding:10px 12px;border-radius:12px;background:#e3f6dc;color:#1d6b24;font-weight:700;font-size:1.05rem}
+.nu-no{padding:10px 12px;border-radius:12px;background:#ffe3e0;color:#9b0f1c;font-weight:700;font-size:1.05rem}
+.nu-fb{margin:8px 0;display:flex;flex-direction:column;gap:8px}.nu-score{font-weight:700;color:#8b0f19;margin-top:6px}
+.nu-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 14px;font-weight:700}
+.nu-rule span{padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#c8161d,#9b0f1c);color:#fff3cf;box-shadow:0 2px 0 #6d0a13}
+.nu-rule i{font-style:normal;font-size:1.6rem;color:#c4840f}
+.nu-sym{min-width:62px;text-align:center;padding:6px 8px;border-radius:10px;background:#fff0c2;color:#8b0f19;font-weight:800;box-shadow:inset 0 0 0 1.5px var(--gold-lo)}
+.nu-cur{flex-wrap:nowrap}.nu-cur .nu-ch{font-size:.8rem;padding:5px 9px}
+.nu-who{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#c4840f;flex:none}.nu-who.A{background:#c8161d}

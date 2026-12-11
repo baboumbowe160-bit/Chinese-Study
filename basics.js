@@ -123,6 +123,8 @@
   const SECTIONS = [
     ["sounds", "拼", "Sounds", "Pinyin letters & the 4 tones"],
     ["numbers", "数", "Numbers", "零 to 万 – and how to say any number"],
+    ["math", "算", "Maths", "Add, take away, times, divide – and say them in Chinese"],
+    ["money", "钱", "Money", "Prices, currencies (D200…), paying and bargaining"],
     ["lucky", "吉", "Numbers with meaning", "520 = I love you · lucky 8 · red envelopes 🧧"],
     ["strokes", "笔", "Strokes", "The basic strokes & the order rules"],
     ["radicals", "部", "Radicals", "All 214 building blocks, with origins"],
@@ -138,10 +140,11 @@
   // The topics, in groups with a plain heading each. "use" topics open in the Use tools page.
   const GROUPS = [
     ["1 · Start here", "New to Chinese? Do these first, in this order.", [["sounds"], ["strokes"], ["numbers"]]],
-    ["2 · Understand characters", "How characters are built.", [["radicals"], ["pictures"], ["lucky"]]],
-    ["3 · Speak and use it", "Sentences you can use straight away.", [["phrases"], ["qwords"], ["use", "words", "词", "Word lab", "Build your own words and sentences"], ["use", "dates", "日", "Dates & time", "Calendar, days, months, the clock and your birthday"], ["use", "name", "名", "My Chinese name", "Get a name and surname that suits you"]]],
-    ["4 · Your book", "Words from your textbook and workbook.", [["book"], ["wb"]]],
-    ["5 · Just for fun", "Easy ways to practise.", [["rhymes"], ["riddles"], ["games"]]],
+    ["2 · Numbers in real life", "Calculating, shopping and paying – in Chinese.", [["math"], ["money"], ["lucky"]]],
+    ["3 · Understand characters", "How characters are built.", [["radicals"], ["pictures"]]],
+    ["4 · Speak and use it", "Sentences you can use straight away.", [["phrases"], ["qwords"], ["use", "words", "词", "Word lab", "Build your own words and sentences"], ["use", "dates", "日", "Dates & time", "Calendar, days, months, the clock and your birthday"], ["use", "name", "名", "My Chinese name", "Get a name and surname that suits you"]]],
+    ["5 · Your book", "Words from your textbook and workbook.", [["book"], ["wb"]]],
+    ["6 · Just for fun", "Easy ways to practise.", [["rhymes"], ["riddles"], ["games"]]],
   ];
   function hub() {
     const p = $("bpane"); p.innerHTML = "";
@@ -173,10 +176,10 @@
     cod.append(left, mid); cod.onclick = () => openSheet({ c, py, mean: m + "  " + emo, story, art, emo });
     p.append(el("h3", "b-grp", "Character of the day"), cod);
   }
-  const SHORT = { sounds: "Sounds", numbers: "Numbers", lucky: "Lucky numbers", strokes: "Strokes", radicals: "Radicals", pictures: "Pictures", phrases: "Phrases", qwords: "Questions", rhymes: "Rhymes", riddles: "Riddles", games: "Games", book: "Book lists", wb: "Workbook" };
-  const TAGS = { sounds: "The letters and the 4 tones – your first step", numbers: "零 to 亿 and far beyond – say any number", lucky: "Numbers that sound like words", strokes: "The building blocks of every character", radicals: "214 parts that unlock new characters", pictures: "Drawings that became characters", phrases: "Say it in class and in daily life", qwords: "Ask questions and count things", rhymes: "Chants, poems and tongue twisters", riddles: "Guess the thing – or the character", games: "Play to remember", book: "Every word list from the back of the book", wb: "Exercises from the HSK 1 Workbook", name: "Your own Chinese name", dates: "Say any date, time or birthday", words: "Build your own words and sentences" };
-  const BAN = [["#ec2f35", "#a8101b"], ["#f0b93a", "#c4840f", 1], ["#c42a5a", "#7e1033"], ["#d9722a", "#9a4310"], ["#e0503a", "#a02a14"]];
-  const GROUP_OF = { sounds: 0, strokes: 0, numbers: 0, radicals: 1, pictures: 1, lucky: 1, phrases: 2, qwords: 2, words: 2, dates: 2, name: 2, book: 3, wb: 3, rhymes: 4, riddles: 4, games: 4 };
+  const SHORT = { sounds: "Sounds", numbers: "Numbers", math: "Maths", money: "Money", lucky: "Lucky numbers", strokes: "Strokes", radicals: "Radicals", pictures: "Pictures", phrases: "Phrases", qwords: "Questions", rhymes: "Rhymes", riddles: "Riddles", games: "Games", book: "Book lists", wb: "Workbook" };
+  const TAGS = { sounds: "The letters and the 4 tones – your first step", numbers: "零 to 亿 and far beyond – say any number", lucky: "Numbers that sound like words", math: "+ − × ÷ – how Chinese people calculate", money: "Prices, currencies, paying and bargaining", strokes: "The building blocks of every character", radicals: "214 parts that unlock new characters", pictures: "Drawings that became characters", phrases: "Say it in class and in daily life", qwords: "Ask questions and count things", rhymes: "Chants, poems and tongue twisters", riddles: "Guess the thing – or the character", games: "Play to remember", book: "Every word list from the back of the book", wb: "Exercises from the HSK 1 Workbook", name: "Your own Chinese name", dates: "Say any date, time or birthday", words: "Build your own words and sentences" };
+  const BAN = [["#ec2f35", "#a8101b"], ["#f0b93a", "#c4840f", 1], ["#c42a5a", "#7e1033"], ["#d9722a", "#9a4310"], ["#e0503a", "#a02a14"], ["#d94f70", "#8b1d3b"]];
+  const GROUP_OF = { sounds: 0, strokes: 0, numbers: 0, math: 1, money: 1, lucky: 1, radicals: 2, pictures: 2, phrases: 3, qwords: 3, words: 3, dates: 3, name: 3, book: 4, wb: 4, rhymes: 5, riddles: 5, games: 5 };
   // a big coloured banner for every topic page (shared with the Use tools)
   function banner(id, title, zh, backLabel, onBack) {
     const [c1, c2, gold] = BAN[GROUP_OF[id] != null ? GROUP_OF[id] : 0];
@@ -224,7 +227,7 @@
     curSec = id; if (typeof chantStop === "function") chantStop();
     store.set("bsec", id); seqToken++;
     const p = $("bpane"); p.innerHTML = "";
-    ({ hub, sounds, numbers, lucky, strokes, radicals, pictures, phrases, qwords, rhymes, riddles, games, book: bookLists, wb: workbook }[id] || hub)();
+    ({ hub, sounds, numbers, lucky, strokes, radicals, pictures, phrases, qwords, rhymes, riddles, games, book: bookLists, wb: workbook, math: () => window.CSNumUse && CSNumUse.math(), money: () => window.CSNumUse && CSNumUse.money() }[id] || hub)();
     if (id !== "hub") footer(id);
     window.scrollTo(0, 0);
   }
@@ -462,6 +465,7 @@
     const ul = el("ul"); B.hands.forEach(([n, how]) => { const li = el("li"); li.innerHTML = "<b></b> – "; li.firstChild.textContent = n + " " + toZh(n); li.append(how); ul.append(li); });
     c3.append(ul);
     p.append(c3);
+    [["➕", "Maths in Chinese", "Add, subtract, multiply, divide, fractions and the times table", "math"], ["💰", "Money in Chinese", "Prices, D200 / ¥ / $ / €, paying and bargaining", "money"]].forEach(([ic, t, s, to]) => { const m = el("button", "b-link"); m.innerHTML = "<span></span><span><b></b><br></span><span>›</span>"; m.children[0].textContent = ic; m.children[1].firstChild.textContent = t; m.children[1].append(s); m.onclick = () => go(to); p.append(m); });
     const lk = el("button", "b-link"); lk.innerHTML = "<span>🧧</span><span><b>Numbers with meaning</b><br>Why 8 is lucky, 4 is avoided, and 520 means “I love you”</span><span>›</span>"; lk.onclick = () => go("lucky"); p.append(lk);
     const play = el("button", "primarybtn", "🎮 Play Number Match"); play.onclick = () => { go("games"); startGame("num"); }; p.append(play);
   }
@@ -1410,6 +1414,7 @@
   }
 
   /* ---------- init ---------- */
+  window.CSB = { el, $, header, sayBtn, saySeq, toZh, big, fullZh, parseNum, pyOf, moneyZh, NPY, DIG, under10k, store };
   window.CSBasics = { go, stop: () => chantStop(), home: () => { if (curSec !== "hub") go("hub"); else window.scrollTo({ top: 0, behavior: "smooth" }); } };
   go(store.get("bsec", "hub"));
 })();
