@@ -174,7 +174,7 @@
     p.append(el("h3", "b-grp", "Character of the day"), cod);
   }
   const SHORT = { sounds: "Sounds", numbers: "Numbers", lucky: "Lucky numbers", strokes: "Strokes", radicals: "Radicals", pictures: "Pictures", phrases: "Phrases", qwords: "Questions", rhymes: "Rhymes", riddles: "Riddles", games: "Games", book: "Book lists", wb: "Workbook" };
-  const TAGS = { sounds: "The letters and the 4 tones – your first step", numbers: "零 to 万 – and how to say any number", lucky: "Numbers that sound like words", strokes: "The building blocks of every character", radicals: "214 parts that unlock new characters", pictures: "Drawings that became characters", phrases: "Say it in class and in daily life", qwords: "Ask questions and count things", rhymes: "Chants, poems and tongue twisters", riddles: "Guess the thing – or the character", games: "Play to remember", book: "Every word list from the back of the book", wb: "Exercises from the HSK 1 Workbook", name: "Your own Chinese name", dates: "Say any date, time or birthday", words: "Build your own words and sentences" };
+  const TAGS = { sounds: "The letters and the 4 tones – your first step", numbers: "零 to 亿 and far beyond – say any number", lucky: "Numbers that sound like words", strokes: "The building blocks of every character", radicals: "214 parts that unlock new characters", pictures: "Drawings that became characters", phrases: "Say it in class and in daily life", qwords: "Ask questions and count things", rhymes: "Chants, poems and tongue twisters", riddles: "Guess the thing – or the character", games: "Play to remember", book: "Every word list from the back of the book", wb: "Exercises from the HSK 1 Workbook", name: "Your own Chinese name", dates: "Say any date, time or birthday", words: "Build your own words and sentences" };
   const BAN = [["#ec2f35", "#a8101b"], ["#f0b93a", "#c4840f", 1], ["#c42a5a", "#7e1033"], ["#d9722a", "#9a4310"], ["#e0503a", "#a02a14"]];
   const GROUP_OF = { sounds: 0, strokes: 0, numbers: 0, radicals: 1, pictures: 1, lucky: 1, phrases: 2, qwords: 2, words: 2, dates: 2, name: 2, book: 3, wb: 3, rhymes: 4, riddles: 4, games: 4 };
   // a big coloured banner for every topic page (shared with the Use tools)
@@ -336,7 +336,7 @@
   }
 
   /* ---------- 2. Numbers ---------- */
-  const NPY = { "零": "líng", "一": "yī", "二": "èr", "三": "sān", "四": "sì", "五": "wǔ", "六": "liù", "七": "qī", "八": "bā", "九": "jiǔ", "十": "shí", "百": "bǎi", "千": "qiān", "万": "wàn", "两": "liǎng" };
+  const NPY = { "零": "líng", "一": "yī", "二": "èr", "三": "sān", "四": "sì", "五": "wǔ", "六": "liù", "七": "qī", "八": "bā", "九": "jiǔ", "十": "shí", "百": "bǎi", "千": "qiān", "万": "wàn", "亿": "yì", "两": "liǎng", "点": "diǎn", "负": "fù", "兆": "zhào", "京": "jīng", "垓": "gāi", "秭": "zǐ", "穰": "ráng", "沟": "gōu", "涧": "jiàn", "正": "zhèng", "载": "zǎi", "极": "jí" };
   const DIG = "零一二三四五六七八九";
   function under10k(n, lead) {
     // n: 0..9999 ; lead: true if this is the very first group
@@ -351,56 +351,113 @@
     }
     return s;
   }
-  function toZh(n) {
+  // 0 .. 99,999,999 (up to 亿)
+  function small(n, lead) {
     if (n === 0) return "零";
     const hi = Math.floor(n / 10000), lo = n % 10000;
     let s = "";
-    if (hi) s += (hi === 2 ? "两" : under10k(hi, true)) + "万";
-    if (lo) { if (hi && lo < 1000) s += "零"; s += under10k(lo, !hi); }
+    if (hi) s += (hi === 2 ? "两" : under10k(hi, lead)) + "万";
+    if (lo) { if (hi && lo < 1000) s += "零"; s += under10k(lo, lead && !hi); }
     return s;
+  }
+  // any size: 亿 groups nest, exactly as Chinese people say them (10^12 = 万亿, 10^16 = 亿亿 …)
+  const E8 = 100000000n;
+  function big(n, lead) {
+    if (n < E8) return small(Number(n), lead);
+    const hi = n / E8, lo = n % E8;
+    let s = (hi === 2n ? "两" : big(hi, lead)) + "亿";
+    if (lo) { if (lo < 10000000n) s += "零"; s += small(Number(lo), false); }
+    return s;
+  }
+  function toZh(n) { return big(BigInt(n), true); }
+  // a typed number → {zh, neg, dec}. Accepts 1,234,567  -45  3.14  (digits only, up to 60 digits)
+  function parseNum(str) {
+    const m = /^\s*(-)?\s*([\d,\s]+?)(?:\.(\d+))?\s*$/.exec(String(str).replace(/[，]/g, ","));
+    if (!m) return null;
+    const ip = m[2].replace(/[,\s]/g, "").replace(/^0+(?=\d)/, "");
+    if (!ip || ip.length > 60) return ip ? { tooBig: true } : null;
+    return { neg: !!m[1], int: ip, dec: m[3] || "" };
+  }
+  function fullZh(p) {
+    let s = big(BigInt(p.int), true);
+    if (p.dec) s += "点" + [...p.dec].map(d => DIG[+d]).join("");
+    return (p.neg && (p.int !== "0" || p.dec.replace(/0/g, "")) ? "负" : "") + s;
+  }
+  // traditional reading: a new unit every 4 digits – 万 亿 兆 京 垓 秭 穰 沟 涧 正 载 极 (up to 52 digits)
+  const MYRIAD = ["", "万", "亿", "兆", "京", "垓", "秭", "穰", "沟", "涧", "正", "载", "极"];
+  function classic(int) {
+    if (int.length > 52) return "";
+    const pad = int.padStart(Math.ceil(int.length / 4) * 4, "0"), gs = [];
+    for (let i = 0; i < pad.length; i += 4) gs.push(parseInt(pad.slice(i, i + 4), 10));
+    let s = "", first = true, skipped = false;
+    gs.forEach((g, i) => {
+      const unit = MYRIAD[gs.length - 1 - i];
+      if (!g) { if (!first) skipped = true; return; }
+      if (!first && (skipped || g < 1000)) s += "零";
+      s += (g === 2 && unit ? "两" : under10k(g, first)) + unit;
+      first = false; skipped = false;
+    });
+    return s || "零";
   }
   function pyOf(s) {
     const a = [...s];
     return a.map((c, i) => {
-      if (c === "一" && i < a.length - 1) { const nx = a[i + 1]; if (nx === "万") return "yí"; if (nx === "百" || nx === "千") return "yì"; }
+      if (c === "一" && i < a.length - 1) { const nx = a[i + 1]; if (nx === "万" || nx === "亿") return "yí"; if (nx === "百" || nx === "千" || nx === "十" || nx === "零") return "yì"; }
       return NPY[c] || c;
     }).join(" ");
   }
+  // the names of the big units, in order
+  const BIGNAMES = [["万", "wàn", "10,000", "10⁴", "ten thousand"], ["亿", "yì", "100,000,000", "10⁸", "hundred million"], ["万亿", "wàn yì", "1,000,000,000,000", "10¹²", "trillion (old name: 兆 zhào)"], ["亿亿", "yì yì", "10,000,000,000,000,000", "10¹⁶", "ten quadrillion (old name: 京 jīng)"], ["万亿亿", "wàn yì yì", "10²⁰", "10²⁰", "old name: 垓 gāi"], ["亿亿亿", "yì yì yì", "10²⁴", "10²⁴", "old name: 秭 zǐ"]];
   function numbers() {
     const p = $("bpane"); p.append(header("Numbers", "数"));
     const c1 = el("div", "b-card");
-    c1.innerHTML = "<p>Chinese numbers are very logical. Learn 0–10 and you can say every number up to 99: <b>十一</b> = ten-one = 11, <b>二十</b> = two-ten = 20, <b>二十五</b> = 25.</p><p class=\"hint\">Tap a number to see how it is written, hear it, and read its story.</p>";
+    c1.innerHTML = "<p>Chinese numbers are very logical. Learn 0–10 and you can say every number up to 99 – and the builder below handles ANY number: <b>十一</b> = ten-one = 11, <b>二十</b> = two-ten = 20, <b>二十五</b> = 25.</p><p class=\"hint\">Tap a number to see how it is written, hear it, and read its story.</p>";
     p.append(c1);
     const g = el("div", "numgrid");
     B.numbers.forEach(([c, py, v, story]) => {
       const b = el("button", "num"); b.innerHTML = '<span class="nz"></span><span class="nv"></span><span class="np"></span>';
-      b.children[0].textContent = c; b.children[1].textContent = v.toLocaleString(); b.children[2].textContent = py;
+      b.children[0].textContent = c; b.children[1].textContent = v >= 1e8 ? "10⁸" : v.toLocaleString(); b.children[2].textContent = py;
       b.onclick = () => openSheet({ c, py, mean: (c === "两" ? "two (before a measure word)" : "the number " + v.toLocaleString()), story });
       g.append(b);
     });
     p.append(g);
-    // builder
-    const c2 = el("div", "b-card"); c2.append(el("h3", null, "Number builder"), el("p", "hint", "Type any number from 0 to 99,999,999 and see how to say it in Chinese."));
+    // builder – any whole number (up to 60 digits), negatives and decimals
+    const c2 = el("div", "b-card"); c2.append(el("h3", null, "Number builder"), el("p", "hint", "Type ANY number – tiny or huge, with a minus sign or a decimal point – and see how to say it in Chinese."));
     const row = el("div", "arow");
-    const inp = el("input"); inp.type = "number"; inp.inputMode = "numeric"; inp.min = 0; inp.max = 99999999; inp.id = "nbIn"; inp.value = "2026"; inp.setAttribute("aria-label", "Number");
-    const res = el("div", "nb-out"); const zhEl = el("div", "nb-zh"); const pyEl = el("div", "nb-py"); const note = el("p", "hint");
+    const inp = el("input"); inp.type = "text"; inp.inputMode = "decimal"; inp.id = "nbIn"; inp.value = "2026"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Number");
+    const res = el("div", "nb-out"); const zhEl = el("div", "nb-zh"); const pyEl = el("div", "nb-py"); const trEl = el("div", "nb-trad"); const note = el("p", "hint");
     const sb = sayBtn(b => saySeq([...zhEl.textContent], b), "Listen to the number");
     row.append(inp, sb);
+    const ex = el("div", "nb-ex");
+    [["2026", "year"], ["100000", "十万"], ["100000000", "亿"], ["1000000000000", "万亿"], ["-45", "minus"], ["3.14", "decimal"], ["7000000000", "big"]].forEach(([v, t]) => { const x = el("button", "chip", v === "-45" ? "−45" : Number(v) >= 1e4 ? Number(v).toLocaleString("en") : v); x.type = "button"; x.onclick = () => { inp.value = v; upd(); }; ex.append(x); });
     const upd = () => {
-      let n = parseInt(inp.value, 10);
-      if (isNaN(n) || n < 0) { zhEl.textContent = ""; pyEl.textContent = ""; note.textContent = ""; return; }
-      if (n > 99999999) { n = 99999999; inp.value = n; }
-      const z = toZh(n); zhEl.textContent = z; pyEl.textContent = pyOf(z);
-      const tips = [];
-      if (/两/.test(z)) tips.push("两 (liǎng) is used for “two” before 千 and 万. 二千 is also understood.");
-      if (/^二百|[^十]二百/.test(z) || n % 1000 >= 200 && n % 1000 < 300) tips.push("For 200 people say 二百 or 两百 – both are correct.");
-      if (/零/.test(z) && n) tips.push("零 fills a gap: 105 = 一百零五 (one hundred zero five).");
-      if (n >= 10000) tips.push("Chinese counts in groups of 10,000 (万): 100,000 = 十万 (ten 万).");
-      if (n >= 10 && n < 20) tips.push("10–19 start with 十 – no 一 in front: 十二 = 12.");
+      const p = parseNum(inp.value);
+      if (!p) { zhEl.textContent = ""; pyEl.textContent = ""; trEl.textContent = ""; note.textContent = inp.value.trim() ? "Type digits only, for example 12,500 or -3.5" : ""; return; }
+      if (p.tooBig) { zhEl.textContent = ""; pyEl.textContent = ""; trEl.textContent = ""; note.textContent = "That is more than 60 digits – longer than any number Chinese has a name for. Read it digit by digit."; return; }
+      const z = fullZh(p); zhEl.textContent = z; pyEl.textContent = pyOf(z);
+      const c = p.int.length >= 13 ? classic(p.int) : "";   // only differs from the everyday reading from 10¹² up
+      trEl.textContent = ""; if (c) { const t = fullZh({ neg: p.neg, int: "0", dec: p.dec }); trEl.append(el("small", null, "Traditional style (兆 京 垓…)"), el("div", "nb-trz", (p.neg ? "负" : "") + c + (p.dec ? "点" + [...p.dec].map(d => DIG[+d]).join("") : ""))); }
+      const tips = [], n = p.int.length;
+      if (p.neg) tips.push("负 (fù) means minus: 负五 = −5.");
+      if (p.dec) tips.push("After the decimal point 点 (diǎn), say each digit on its own: 3.14 = 三点一四.");
+      if (/两/.test(z)) tips.push("两 (liǎng) is used for “two” before 千, 万 and 亿. 二千 is also understood.");
+      if (/零/.test(z) && p.int !== "0") tips.push("零 fills a gap – and only ONE 零 is said for any run of zeros: 1,005 = 一千零五.");
+      if (n >= 5) tips.push("Chinese counts in groups of 10,000 (万), not 1,000: 100,000 = 十万 (ten 万).");
+      if (n >= 9) tips.push("亿 (yì) = 100,000,000. Bigger numbers just count 亿: 10¹² = 一万亿 (10,000 亿).");
+      if (n >= 17) tips.push("Very big numbers repeat 亿: 一亿亿 = 10¹⁶. (Old names: 兆 10¹², 京 10¹⁶, 垓 10²⁰, 秭 10²⁴.)");
       note.textContent = tips.join(" ");
     };
     inp.addEventListener("input", upd); upd();
-    res.append(zhEl, pyEl, note); c2.append(row, res); p.append(c2);
+    res.append(zhEl, pyEl, trEl, note); c2.append(row, ex, res); p.append(c2);
+    // big-number names
+    const cb = el("div", "b-card"); cb.append(el("h3", null, "Beyond 万: the big units"), el("p", "hint", "Chinese adds a new unit every 4 digits (万 → 亿), not every 3 like English (thousand → million)."));
+    cb.append(el("p", "hint", "Old names, one for every 4 digits: 万 10⁴ · 亿 10⁸ · 兆 10¹² · 京 10¹⁶ · 垓 10²⁰ · 秭 10²⁴ · 穰 10²⁸ · 沟 10³² · 涧 10³⁶ · 正 10⁴⁰ · 载 10⁴⁴ · 极 10⁴⁸. Today people mostly just say 万亿, 亿亿…"));
+    const tb = el("div", "bigtab");
+    [["十", "shí", "10", "ten"], ["百", "bǎi", "100", "hundred"], ["千", "qiān", "1,000", "thousand"], ["万", "wàn", "10,000", "ten thousand"], ["十万", "shí wàn", "100,000", "hundred thousand"], ["百万", "bǎi wàn", "1,000,000", "million"], ["千万", "qiān wàn", "10,000,000", "ten million"], ["亿", "yì", "100,000,000", "hundred million"], ["十亿", "shí yì", "1,000,000,000", "billion"], ["万亿", "wàn yì", "1,000,000,000,000", "trillion (兆 zhào in old Chinese)"], ["亿亿", "yì yì", "10¹⁶", "ten quadrillion (京 jīng)"], ["万亿亿", "wàn yì yì", "10²⁰", "(垓 gāi)"], ["亿亿亿", "yì yì yì", "10²⁴", "(秭 zǐ)"]].forEach(([zh, py, v, en]) => {
+      const r = el("button", "bigrow"); r.type = "button"; r.append(el("b", "bz", zh), el("span", "bp", py), el("span", "bv", v), el("span", "be", en));
+      r.onclick = () => saySeq([...zh], r); tb.append(r);
+    });
+    cb.append(tb); p.append(cb);
     const c3 = el("div", "b-card"); c3.append(el("h3", null, "Fun: Chinese hand numbers"), el("p", "hint", "In markets, people show numbers with ONE hand. 1–5 are like ours; 6–10 are special:"));
     const ul = el("ul"); B.hands.forEach(([n, how]) => { const li = el("li"); li.innerHTML = "<b></b> – "; li.firstChild.textContent = n + " " + toZh(n); li.append(how); ul.append(li); });
     c3.append(ul);
@@ -418,8 +475,8 @@
   // ¥13.14 → 十三块一毛四 (two before 块/毛 is 两)
   function moneyZh(str) {
     const m = /^(\d+)(?:\.(\d)(\d)?)?$/.exec(str); if (!m) return "";
+    if (m[1].length > 15) return "";
     const n = parseInt(m[1], 10), d1 = +(m[2] || 0), d2 = +(m[3] || 0);
-    if (n > 99999999) return "";
     let s = n ? (n === 2 ? "两" : toZh(n)) + "块" : "";
     if (d1 && !d2 && n) s += DIGZH[d1];                       // 13.1 → 十三块一
     else if (d1) s += (d1 === 2 && !n ? "两" : DIGZH[d1]) + "毛"; // 0.2 → 两毛
