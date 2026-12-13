@@ -206,3 +206,18 @@ body{background-color:#fbefe3;
 .h2on{background:linear-gradient(135deg,#d4202a,#9b0f1c);color:#fff3cf}
 .h2find{width:100%;box-sizing:border-box;padding:11px 12px;margin:6px 0 10px;font:inherit;border-radius:12px;border:1.5px solid var(--gold-lo);background:#fffdf6}
 .h2row .nu-ch{font-size:.8rem;padding:5px 9px;flex:none}
+
+/* ===== v100 · HSK 2 lesson pages ===== */
+.h2big{font-size:1.5rem;font-weight:800;color:#8b0f19;line-height:1.3}
+.h2sec{font-size:1.1rem;color:#8b0f19;margin:20px 4px 6px;padding-left:10px;border-left:4px solid #c4840f}
+.h2sub{font-weight:400;color:#6b5a3a;font-size:.8em}
+.h2line{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed #e6cf94}
+.h2line:first-of-type{border-top:0}
+.h2line .u-txt{flex:1;min-width:0}.h2line .u-zh{font-size:1.25rem}
+.h2sp{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#c4840f;margin-top:4px}.h2sp.A{background:#c8161d}
+.h2nw{margin-top:12px;padding:8px 10px;border-radius:14px;background:#fff6dc;box-shadow:inset 0 0 0 1.5px var(--gold-lo)}.h2nw h4{margin:2px 0 4px;color:#8b0f19}
+.h2pat{display:inline-block;margin:6px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#c8161d,#9b0f1c);color:#fff3cf;font-weight:700}
+.h2exp{line-height:1.5;margin:8px 0}
+.h2extra summary{cursor:pointer;font-weight:700;color:#8b0f19}
+.nopy .u-py{display:none}.noen .u-en{display:none}
+.h2line.hl,.h2row.hl,.u-line.hl{background:#fff0c2;border-radius:10px}

@@ -24,6 +24,7 @@
     const key = hanOnly(text);
     if (!key) return null;
     if (window.SAYPHRASE && SAYPHRASE[key]) return ["audio/" + SAYPHRASE[key] + ".mp3"];
+    if (window.HSK2SAY && HSK2SAY[key] && !srcFor(key)) return HSK2SAY[key].map(k => "audio/py/" + k + ".mp3");
     const s = [...key], out = [];
     let i = 0;
     while (i < s.length) {

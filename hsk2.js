@@ -9,9 +9,9 @@
   const doneWord = (w, P) => { const cs = [...w].filter(c => /[㐀-鿿]/.test(c)); return cs.length > 0 && cs.every(c => P.has(c)); };
   let view = "lessons";
 
-  function row(w, n) {
+  function row(w, n, no) {
     const b = B(), r = b.el("div", "u-line h2row"), t = b.el("div", "u-txt");
-    const top = b.el("div", "u-zh", w.zh);
+    const top = b.el("div", "u-zh", (no ? no + ". " : "") + w.zh);
     if (TAGS[w.tag]) { const g = b.el("span", "h2tag", TAGS[w.tag][0]); g.title = TAGS[w.tag][1]; top.append(" ", g); }
     const sub = b.el("div", "u-py", w.py + (w.pos ? "  ·  " + w.pos : ""));
     t.append(top, sub, b.el("div", "u-en", w.en));
@@ -21,14 +21,96 @@
     return r;
   }
 
+  const pref = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === "1"; } catch (e) { return d; } };
+  const setPref = (k, v) => { try { localStorage.setItem(k, v ? "1" : "0"); } catch (e) {} };
+  function applyPrefs(root) { root.classList.toggle("nopy", !pref("h2py", true)); root.classList.toggle("noen", !pref("h2en", true)); }
+
+  function lineRow(l) {
+    const b = B(), r = b.el("div", "h2line"), sp = b.el("span", "h2sp " + l.sp, l.sp), t = b.el("div", "u-txt");
+    t.append(b.el("div", "u-zh", l.zh), b.el("div", "u-py", l.py), b.el("div", "u-en", l.en));
+    r.append(sp, t, b.sayBtn(btn => say(l.zh, btn), "Listen"));
+    return r;
+  }
+  function dialogueCard(n, d, P) {
+    const b = B(), c = b.el("div", "b-card h2dlg");
+    const h = b.el("h3", null, "Text " + d.no + " · " + d.title_zh); h.append(b.el("small", "h2sub", "  " + d.title_en)); c.append(h);
+    d.lines.forEach(l => c.append(lineRow(l)));
+    const all = b.el("button", "ghost", "▶ Play the conversation"); let on = false;
+    all.onclick = async () => {
+      if (on) { on = false; return; } on = true; all.textContent = "■ Stop";
+      const rows = c.querySelectorAll(".h2line");
+      for (let i = 0; i < d.lines.length && on && all.isConnected; i++) { rows[i].classList.add("hl"); const t0 = Date.now(); await say(d.lines[i].zh, rows[i].querySelector(".say")); await new Promise(r => setTimeout(r, Math.max(700, 600 + d.lines[i].zh.length * 140 - (Date.now() - t0)))); rows[i].classList.remove("hl"); }
+      on = false; all.textContent = "▶ Play the conversation";
+    };
+    c.append(all);
+    if (d.new_words && d.new_words.length) {
+      const nw = b.el("div", "h2nw"); nw.append(b.el("h4", null, "New words"));
+      d.new_words.forEach(w => nw.append(row({ zh: w.zh, py: w.py, en: w.en, pos: w.pos, tag: w.star ? "s" : "" }, n, w.no)));
+      c.append(nw);
+    }
+    if (d.proper_nouns && d.proper_nouns.length) {
+      const pn = b.el("div", "h2nw"); pn.append(b.el("h4", null, "Proper nouns"));
+      d.proper_nouns.forEach(w => pn.append(row({ zh: w.zh, py: w.py, en: w.en, pos: "", tag: "" }, 0)));
+      c.append(pn);
+    }
+    return c;
+  }
+  const hasZh = s => /[㐀-鿿]/.test(s);
+  function noteCard(nt) {
+    const b = B(), c = b.el("div", "b-card h2note");
+    const h = b.el("h3", null, "Note " + nt.no + " · " + nt.title_zh); h.append(b.el("small", "h2sub", "  " + nt.title_en)); c.append(h);
+    if (nt.simple) { const s = b.el("div", "nu-tip"); s.innerHTML = "<b>In simple words:</b> "; s.append(document.createTextNode(nt.simple)); c.append(s); }
+    if (nt.pattern) { const p = b.el("div", "h2pat"); p.textContent = nt.pattern; c.append(p); }
+    (nt.explain || []).forEach(t => { const en = t.replace(/^[^A-Za-z]*(?=[A-Z"'“])/, ""); c.append(b.el("p", "h2exp", hasZh(t) && en !== t ? en : t)); });
+    if (nt.examples && nt.examples.length) {
+      c.append(b.el("h4", null, "Examples"));
+      nt.examples.forEach((e, i) => {
+        const r = b.el("div", "u-line"), t = b.el("div", "u-txt");
+        t.append(b.el("div", "u-zh", e.zh), b.el("div", "u-py", e.py), b.el("div", "u-en", e.en));
+        const clean = e.zh.replace(/^[AB]:\s*/, "").replace(/\s+[AB]:\s*/g, "，");
+        r.append(t, b.sayBtn(btn => say(clean, btn), "Listen")); c.append(r);
+      });
+    }
+    return c;
+  }
+  function extraCards(ex) {
+    const b = B(), box = b.el("div");
+    (ex || []).forEach(x => {
+      const d = b.el("details", "b-card h2extra"), s = b.el("summary"); s.textContent = (x.section || "More") + (x.title ? " · " + x.title : ""); d.append(s);
+      String(x.content || "").split(/\n+/).forEach(p => d.append(b.el("p", "h2exp", p)));
+      box.append(d);
+    });
+    return box;
+  }
+
   function lessonPage(n) {
     const b = B(), p = b.$("bpane"); p.innerHTML = ""; window.scrollTo && window.scrollTo(0, 0);
     p.append(b.header("HSK 2 · Lesson " + n, "二"));
-    const L = HSK2[n], P = passed();
+    const L = HSK2[n], P = passed(), D = window.HSK2L && HSK2L[n];
     const back = b.el("button", "ghost", "‹ All 15 lessons"); back.onclick = () => page();
     p.append(back);
-    const c = b.el("div", "b-card"); c.append(b.el("h3", null, "Lesson " + n + " · " + L.zh));
-    c.append(b.el("p", "hint", L.en + "  ·  Textbook p. " + PAGES[n - 1] + "  ·  " + L.words.length + " words"));
+    const root = b.el("div", "h2root"); p.append(root);
+    const head = b.el("div", "b-card h2head");
+    head.append(b.el("div", "h2big", L.zh));
+    if (D) head.append(b.el("div", "u-py", D.title_py));
+    head.append(b.el("div", "u-en", L.en + "  ·  Textbook p. " + PAGES[n - 1]));
+    const tg = b.el("div", "nu-exs");
+    [["h2py", "Show pinyin"], ["h2en", "Show English"]].forEach(([k, t]) => {
+      const x = b.el("button", "nu-ch" + (pref(k, true) ? " h2on" : ""), t);
+      x.onclick = () => { setPref(k, !pref(k, true)); x.classList.toggle("h2on", pref(k, true)); applyPrefs(root); };
+      tg.append(x);
+    });
+    head.append(tg);
+    const jump = b.el("div", "nu-exs");
+    [["Text", ".h2dlg"], ["Grammar notes", ".h2note"], ["All words", ".h2allw"], ["Quiz", ".h2quiz"]].forEach(([t, sel]) => { const x = b.el("button", "nu-ch", t + " ↓"); x.onclick = () => { const e = root.querySelector(sel); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }; jump.append(x); });
+    head.append(jump); root.append(head);
+    if (D) {
+      D.dialogues.forEach(d => root.append(dialogueCard(n, d, P)));
+      if (D.notes && D.notes.length) { const g = b.el("h2", "h2sec", "Grammar and usage notes"); root.append(g); D.notes.forEach(nt => root.append(noteCard(nt))); }
+      if (D.extra && D.extra.length) { root.append(b.el("h2", "h2sec", "Pronunciation, characters and more")); root.append(extraCards(D.extra)); }
+    } else root.append(b.el("p", "hint", "The full text and notes for this lesson are coming soon. The words are below."));
+    const c = b.el("div", "b-card h2allw"); c.append(b.el("h3", null, "All the words of this lesson"));
+    c.append(b.el("p", "hint", L.words.length + " words, with the book's own pinyin and meanings."));
     const all = b.el("button", "ghost", "▶ Play all words"); let on = false;
     all.onclick = async () => {
       if (on) { on = false; return; } on = true; all.textContent = "■ Stop";
@@ -39,12 +121,13 @@
     c.append(all);
     L.words.forEach(w => { const r = row(w, n); if (doneWord(w.zh, P)) r.classList.add("h2done"); c.append(r); });
     c.append(b.el("p", "hint", "★ = beyond the HSK 2 list, added by the book.  🔗 = made from characters you already know.  Green = you have passed this word in the writing practice."));
-    p.append(c);
-    p.append(quiz(L.words));
+    root.append(c);
+    const q = quiz(L.words); q.classList.add("h2quiz"); root.append(q);
     const nav = b.el("div", "nu-exs");
     if (n > 1) { const x = b.el("button", "nu-ch", "‹ Lesson " + (n - 1)); x.onclick = () => lessonPage(n - 1); nav.append(x); }
     if (n < 15) { const x = b.el("button", "nu-ch", "Lesson " + (n + 1) + " ›"); x.onclick = () => lessonPage(n + 1); nav.append(x); }
-    p.append(nav);
+    root.append(nav);
+    applyPrefs(root);
   }
 
   function quiz(words) {
