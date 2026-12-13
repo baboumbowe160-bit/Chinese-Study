@@ -76,8 +76,23 @@
   function extraCards(ex) {
     const b = B(), box = b.el("div");
     (ex || []).forEach(x => {
-      const d = b.el("details", "b-card h2extra"), s = b.el("summary"); s.textContent = (x.section || "More") + (x.title ? " · " + x.title : ""); d.append(s);
-      String(x.content || "").split(/\n+/).forEach(p => d.append(b.el("p", "h2exp", p)));
+      const sec = x.section || x.type || "More";
+      const title = x.title || [x.title_zh, x.title_en].filter(Boolean).join(" · ");
+      const body = [];
+      [x.content, x.text, x.text_zh].forEach(t => { if (t) String(t).split(/\n+/).forEach(p => body.push(p)); });
+      if (!body.length && !(x.examples || x.radicals) && !(sec === "Application" && x.title_en)) return;   // nothing to show
+      const d = b.el("details", "b-card h2extra"), s = b.el("summary"); s.textContent = (sec === "Characters" ? "Characters" : sec === "Pronunciation" ? "Pronunciation" : sec === "Culture" ? "Culture" : sec === "Application" ? "Practice idea" : sec) + (title ? " · " + title : ""); d.append(s);
+      if (sec === "Application" && x.title_en && !body.length) d.append(b.el("p", "h2exp", x.title_en));
+      body.forEach(p => d.append(b.el("p", "h2exp", p)));
+      (x.examples || []).forEach(e => {
+        const r = b.el("div", "u-line"), t = b.el("div", "u-txt");
+        t.append(b.el("div", "u-zh", e.zh), b.el("div", "u-py", e.py || ""), b.el("div", "u-en", e.note || e.en || ""));
+        r.append(t, b.sayBtn(btn => say(e.zh, btn), "Listen")); d.append(r);
+      });
+      (x.radicals || []).forEach(rd => {
+        d.append(b.el("h4", null, "Radical " + rd.radical)); d.append(b.el("p", "h2exp", rd.explain || ""));
+        (rd.chars || []).forEach(c => d.append(row({ zh: c.zh, py: c.py, en: c.en, pos: "", tag: "" }, 0)));
+      });
       box.append(d);
     });
     return box;
