@@ -585,6 +585,7 @@
   /* ---- Tabs ---- */
   function showTab(t) {
     curTab = t;
+    document.body.dataset.tab = t;
     store.set("tab", t);
     const map = { h: ["tHome", "paneH"], c: ["tCourses", "paneC"], b: ["tBasics", "paneB"], p: ["tPractice", "paneP"], u: ["tUse", "paneU"], a: ["tAssign", "paneA"] };
     Object.entries(map).forEach(([k, [tab, pane]]) => { $(tab).setAttribute("aria-selected", String(k === t || (k === "b" && t === "u"))); $(pane).hidden = k !== t; });   // the Use tools live under Learn

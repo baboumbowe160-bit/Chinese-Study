@@ -236,3 +236,53 @@ body{background-color:#fbefe3;
 .crs-w{font-size:1.1rem!important;padding:6px 12px}
 .dock{grid-template-columns:repeat(5,1fr)!important}
 .dock button{min-width:0;padding-left:0;padding-right:0}
+
+/* ===== v104 · smooth navigation ===== */
+:root{--barh:calc(58px + env(safe-area-inset-top,0px))}
+html{-webkit-tap-highlight-color:transparent}
+button,summary,.b-tile,.h2lesson,[role=tab]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active:not(:disabled),.b-tile:active,.h2lesson:active,summary:active{transform:scale(.97)}
+button,.b-tile,.h2lesson{transition:transform .12s ease,box-shadow .15s ease,background-color .15s ease}
+
+/* screens fade and rise in */
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pane{animation:pgin .26s ease backwards}
+.pgin{animation:pgin .24s ease backwards}
+@media (prefers-reduced-motion:reduce){.pane,.pgin{animation:none}}
+
+/* slim, sticky title bar on every tab (Home has its own hero) */
+.top{position:sticky;top:0;z-index:20;min-height:var(--barh);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;margin-bottom:6px;border-radius:0 0 22px 22px;box-sizing:border-box}
+.top .seal{width:38px;height:38px;flex:0 0 38px}
+.top .hello{display:none}
+.top .profile{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit}
+.pgt{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;min-width:0}
+.pgt::before{font:700 1.22rem/1.15 var(--f-serif,Georgia,serif);color:#fff7e8;letter-spacing:.01em}
+.pgt::after{font-size:.74rem;font-weight:600;color:#ffd77a;letter-spacing:.14em}
+body[data-tab="c"] .pgt::before{content:"Courses"} body[data-tab="c"] .pgt::after{content:"课程 · lessons"}
+body[data-tab="p"] .pgt::before{content:"Practise writing"} body[data-tab="p"] .pgt::after{content:"练习 · strokes"}
+body[data-tab="a"] .pgt::before{content:"Homework"} body[data-tab="a"] .pgt::after{content:"作业 · assignments"}
+body[data-tab="b"] .pgt::before,body[data-tab="u"] .pgt::before{content:"Library"} body[data-tab="b"] .pgt::after,body[data-tab="u"] .pgt::after{content:"资料库 · tools"}
+.top .profile::after{content:"⚙";margin-left:auto;font-size:1.15rem;color:#ffe3b0;opacity:.9}
+
+/* lesson section bar stays in reach while you scroll */
+.crs-tabs{position:sticky;top:calc(var(--barh) + 2px);z-index:12;box-shadow:inset 0 0 0 1.5px var(--gold-lo),0 6px 14px rgba(120,20,20,.16)}
+
+/* ---------- Practise tab in the same style ---------- */
+#paneP{gap:12px}
+#paneP .count{display:inline-flex;align-self:flex-start;padding:5px 12px;border-radius:999px;background:#fff3d6;border:1.5px solid var(--gold-lo);color:#8b0f19;font-weight:700;font-size:.8rem}
+#paneP .search input{border:1.5px solid var(--gold-lo);border-radius:16px;background:#fffdf8;box-shadow:var(--shadow-s);padding:13px 14px}
+#paneP .howto{padding:10px 12px;border-radius:16px;background:linear-gradient(#fffdf8,#fff3dd);border:1.5px solid rgba(201,144,26,.55);margin:0;gap:8px 16px}
+#paneP .anyd{border:1.5px solid rgba(201,144,26,.55);border-radius:16px;background:#fffdf8;box-shadow:var(--shadow-s)}
+#paneP .label{font-size:.85rem;font-weight:800;color:#8b0f19;display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+#paneP .label::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--gold-lo);border-radius:2px}
+#paneP .strip{gap:8px;padding:2px 2px 8px}
+#paneP .strip button{border:1.5px solid rgba(201,144,26,.6);background:#fffdf8;color:#7a1018;font-weight:700;padding:8px 14px;box-shadow:0 2px 0 rgba(201,144,26,.35)}
+#paneP .strip button[aria-pressed="true"]{background:linear-gradient(145deg,#e8323a,#a40f1a);border-color:var(--gold-hi);color:#fff4d8;box-shadow:0 5px 12px rgba(160,15,26,.35)}
+#paneP .lessontitle{margin:4px 0 0;font-size:1.05rem}
+#paneP .words{gap:8px}
+#paneP .words button{min-width:52px;padding:8px 12px;border:1.5px solid rgba(201,144,26,.5);border-radius:14px;background:linear-gradient(#fffefb,#fff3df);box-shadow:0 3px 0 rgba(201,144,26,.3)}
+#paneP .words button[aria-pressed="true"]{border-color:#c4161f;background:#fff0ea;box-shadow:0 0 0 2px #c4161f inset,0 4px 10px rgba(160,15,26,.2)}
+#paneP #practice.card{border:1.5px solid var(--gold-lo);border-radius:22px;background:linear-gradient(#fffefb,#fff6e8);box-shadow:var(--shadow-m),inset 0 0 0 4px rgba(246,215,127,.22)}
+#paneP .voices button{border-radius:999px}
+#cpane .b-intro h2,#bpane .b-hub .b-intro h2{display:none}
+#cpane .b-intro,#bpane .b-hub .b-intro{margin-top:2px}

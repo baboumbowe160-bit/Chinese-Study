@@ -143,7 +143,10 @@
   }
 
   /* ---------- course list ---------- */
+  let lTok = null;
   function list() {
+    if (st.view === "lesson" && lTok && window.CSNav && !CSNav.restoring) { const t = lTok; lTok = null; if (CSNav.done(t)) return; }
+    lTok = null;
     const b = B(), p = pane(); p.innerHTML = ""; st.view = "list"; window.scrollTo && window.scrollTo(0, 0);
     p.append(top("Courses", "Pick a book, then a lesson. Each lesson has everything in one place."));
     const tabs = b.el("div", "crs-seg");
@@ -170,6 +173,7 @@
     const b = B(), L = lessonData(book, n); if (!L) return list();
     st = { book, n, view: "lesson", sec: sec || (book === "hsk2" && L.text ? "text" : "words") };
     ls.set("courseBook", book); ls.set("lastLesson", { book, n });
+    if (!lTok && window.CSNav && !CSNav.restoring) lTok = CSNav.push(() => { lTok = null; list(); }, "lesson");
     const p = pane(); p.innerHTML = ""; window.scrollTo && window.scrollTo(0, 0);
     const back = b.el("button", "crs-back", "‹ " + BOOKS[book].name + " lessons"); back.onclick = list; p.append(back);
     const root = b.el("div", "h2root"); p.append(root);
