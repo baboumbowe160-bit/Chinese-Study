@@ -10,14 +10,15 @@
   const tab = t => window.CSTab && CSTab(t);
 
   const BIG = [
-    ["学", "Learn Chinese from the start", "Sounds, tones, strokes and numbers. Begin here if you are new.", () => { tab("b"); setTimeout(() => window.CSBasics && CSBasics.go("sounds"), 30); }],
-    ["写", "Practise writing words", "Pick a lesson, watch each word, trace it, then test yourself.", () => tab("p")],
+    ["课", "Courses", "HSK 1 and HSK 2: the text, words and notes of every lesson.", () => tab("c")],
+    ["写", "Practise writing", "Pick a word, watch the strokes, trace it, then test yourself.", () => tab("p")],
+    ["库", "Library", "Sounds, numbers, maths, money, radicals, phrases and games.", () => tab("b")],
     ["考", "Get ready for the test", "Class dialogue, “What do you want to buy?” and describe a picture.", () => {
       const s = (window.SETS || []).find(x => x[0] === "C4"); const w = s && s[3][0];
       if (w && window.CSWrite) CSWrite.open("C4", w[0]); else tab("p");
     }],
-    ["书", "Words from your book", "Every lesson's words and the workbook exercises.", () => { tab("b"); setTimeout(() => window.CSBasics && CSBasics.go("wb"), 30); }],
   ];
+
 
   const LANTERN = '<svg viewBox="0 0 120 120" aria-hidden="true"><g><path d="M30 0v20" stroke="#f4d27a" stroke-width="2"/><rect x="21" y="18" width="18" height="6" rx="2" fill="#f4d27a"/><ellipse cx="30" cy="46" rx="21" ry="24" fill="#e0262d" stroke="#f4d27a" stroke-width="2"/><path d="M30 22c-9 8-9 38 0 48M30 22c9 8 9 38 0 48" fill="none" stroke="#f4d27a" stroke-opacity=".55" stroke-width="1.6"/><rect x="21" y="68" width="18" height="6" rx="2" fill="#f4d27a"/><path d="M26 74v20M30 74v26M34 74v20" stroke="#f4d27a" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(58 0) scale(.78)"><path d="M30 0v20" stroke="#f4d27a" stroke-width="2"/><rect x="21" y="18" width="18" height="6" rx="2" fill="#f4d27a"/><ellipse cx="30" cy="46" rx="21" ry="24" fill="#e0262d" stroke="#f4d27a" stroke-width="2"/><path d="M30 22c-9 8-9 38 0 48M30 22c9 8 9 38 0 48" fill="none" stroke="#f4d27a" stroke-opacity=".55" stroke-width="1.6"/><rect x="21" y="68" width="18" height="6" rx="2" fill="#f4d27a"/><path d="M26 74v20M30 74v26M34 74v20" stroke="#f4d27a" stroke-width="2" stroke-linecap="round"/></g></svg>';
 
@@ -67,11 +68,14 @@
     });
     p.append(g);
 
-    // HSK 2
-    const h2 = el("button", "hsearch");
-    h2.append(el("span", "hsi", "二"), el("span", null, "HSK 2 book"), el("small", null, "All 15 lessons: listen, write, quiz"));
-    h2.onclick = () => { tab("b"); setTimeout(() => window.CSBasics && CSBasics.go("hsk2"), 30); };
-    p.append(h2);
+    // continue where you stopped
+    const last = window.CSCourses && CSCourses.last && CSCourses.last();
+    if (last && last.n) {
+      const ct = el("button", "hsearch");
+      ct.append(el("span", "hsi", "▶"), el("span", null, "Continue: " + (last.book === "hsk2" ? "HSK 2" : "HSK 1") + " · Lesson " + last.n), el("small", null, CSCourses.lessonTitle(last.book, last.n)));
+      ct.onclick = () => CSCourses.open(last.book, last.n);
+      p.append(ct);
+    }
 
     // search
     const sr = el("button", "hsearch");
@@ -85,9 +89,10 @@
     d.append(el("summary", null, "New here? How to use this app"));
     const ol = el("ol");
     [["Home", "shows your next homework and the main things to do."],
-     ["Homework", "has every assignment from class. Open one, practise the words, then tick them off."],
+     ["Courses", "has every lesson of HSK 1 and HSK 2: text, words, grammar notes and a quiz."],
      ["Practise", "is where you watch, trace and test a word. Choose a lesson, then a word."],
-     ["Learn", "has sounds, numbers, radicals, phrases, the book, games and more."]].forEach(([b, t]) => { const li = el("li"); li.append(el("b", null, b + " "), document.createTextNode(t)); ol.append(li); });
+     ["Homework", "has every assignment from class. Open one, practise the words, then tick them off."],
+     ["Library", "has sounds, numbers, maths, money, radicals, phrases, games and more."]].forEach(([b, t]) => { const li = el("li"); li.append(el("b", null, b + " "), document.createTextNode(t)); ol.append(li); });
     d.append(ol);
     const ok = el("button", "ghost", "Got it – hide this"); ok.onclick = () => { store.set("homeGuideHide", true); d.open = false; ok.hidden = true; };
     if (!hide) d.append(ok);

@@ -586,9 +586,10 @@
   function showTab(t) {
     curTab = t;
     store.set("tab", t);
-    const map = { h: ["tHome", "paneH"], b: ["tBasics", "paneB"], p: ["tPractice", "paneP"], u: ["tUse", "paneU"], a: ["tAssign", "paneA"] };
+    const map = { h: ["tHome", "paneH"], c: ["tCourses", "paneC"], b: ["tBasics", "paneB"], p: ["tPractice", "paneP"], u: ["tUse", "paneU"], a: ["tAssign", "paneA"] };
     Object.entries(map).forEach(([k, [tab, pane]]) => { $(tab).setAttribute("aria-selected", String(k === t || (k === "b" && t === "u"))); $(pane).hidden = k !== t; });   // the Use tools live under Learn
     if (t === "h" && window.CSHome) try { CSHome.render(); } catch (e) {}
+    if (t === "c" && window.CSCourses) try { CSCourses.render(); } catch (e) {}
     $("tipsP").hidden = t !== "p";
     window.scrollTo(0, 0);
     if (t !== "b" && window.CSBasics && CSBasics.stop) CSBasics.stop();
@@ -613,6 +614,7 @@
   $("tAssign").onclick = () => userTab("a");
   $("tBasics").onclick = () => userTab("b");
   $("tHome").onclick = () => userTab("h");
+  $("tCourses").onclick = () => userTab("c");
   window.CSTab = userTab;
   $("tUse").onclick = () => userTab("u");
   window.CS = { say: (text, btn) => play(text, false, btn) };
