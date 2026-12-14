@@ -738,5 +738,14 @@
   function renderAll() { renderSets(); renderWords(); renderWord(); }
   renderAll();
   lastW = $("box").clientWidth;
-  showTab("h");   // always open on Home: it says what to do next
+  // reopen on the screen you were on (and keep your scroll place when you refresh)
+  const startTab = store.get("tab", "h");
+  showTab(["h", "c", "p", "a", "b", "u"].includes(startTab) ? startTab : "h");
+  try {
+    const sv = JSON.parse(sessionStorage.getItem("scrollAt") || "null");
+    if (sv && sv.tab === curTab && sv.y > 0) [120, 400, 900].forEach(ms => setTimeout(() => { if (Math.abs(window.scrollY - sv.y) > 4 && window.scrollY < 5) window.scrollTo(0, sv.y); }, ms));
+  } catch (e) {}
+  const saveScroll = () => { try { sessionStorage.setItem("scrollAt", JSON.stringify({ tab: curTab, y: Math.round(window.scrollY) })); } catch (e) {} };
+  window.addEventListener("pagehide", saveScroll);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveScroll(); });
 })();

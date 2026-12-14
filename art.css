@@ -136,3 +136,83 @@ body,button,input,select,textarea{font-family:var(--f-body)}
 .h2row .nu-ch,.h2line .nu-ch{border:0!important;background:#fdebcf!important;color:#8a5212!important}
 /* bigger pictures in the title bars */
 .top::before{background-size:auto 150%!important}
+:root{
+  --art-panda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='14' cy='14' r='10' fill='%232b2420'/%3E%3Ccircle cx='50' cy='14' r='10' fill='%232b2420'/%3E%3Cellipse cx='32' cy='36' rx='26' ry='24' fill='%23fff'/%3E%3Cellipse cx='21' cy='33' rx='7' ry='9' transform='rotate(20 21 33)' fill='%232b2420'/%3E%3Cellipse cx='43' cy='33' rx='7' ry='9' transform='rotate(-20 43 33)' fill='%232b2420'/%3E%3Ccircle cx='22' cy='32' r='2.6' fill='%23fff'/%3E%3Ccircle cx='42' cy='32' r='2.6' fill='%23fff'/%3E%3Cellipse cx='32' cy='44' rx='4.5' ry='3.2' fill='%232b2420'/%3E%3Cpath d='M27 49q5 4 10 0' stroke='%232b2420' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='44' r='3.4' fill='%23f4a7a0' opacity='.75'/%3E%3Ccircle cx='50' cy='44' r='3.4' fill='%23f4a7a0' opacity='.75'/%3E%3C/svg%3E");
+  --art-brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 100' preserveAspectRatio='xMaxYMax meet'%3E%3Cellipse cx='84' cy='86' rx='36' ry='11' fill='%234b3a33' opacity='.8'/%3E%3Cellipse cx='84' cy='82' rx='30' ry='8' fill='%232b2420' opacity='.85'/%3E%3Cellipse cx='86' cy='82' rx='14' ry='3.5' fill='%237b6a62' opacity='.6'/%3E%3Cpath d='M30 8L78 70' stroke='%23a8641a' stroke-width='6' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M76 66l9 14c-9 3-16-2-20-9z' fill='%232b2420' opacity='.9'/%3E%3Cpath d='M14 92q24-20 52-8' stroke='%232b2420' stroke-width='5' fill='none' stroke-linecap='round' opacity='.35'/%3E%3C/svg%3E");
+  --art-paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 100' preserveAspectRatio='xMaxYMax meet'%3E%3Crect x='46' y='10' width='66' height='84' rx='7' fill='%23fff' opacity='.85' transform='rotate(6 79 52)'/%3E%3Cg stroke='%2344559a' stroke-width='3' stroke-linecap='round' opacity='.45' transform='rotate(6 79 52)'%3E%3Cpath d='M58 30h40M58 44h34M58 58h40'/%3E%3C/g%3E%3Ccircle cx='96' cy='74' r='13' fill='%23d9453a' opacity='.85' transform='rotate(6 79 52)'/%3E%3Cpath d='M89 74l5 5 9-10' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='rotate(6 79 52)'/%3E%3C/svg%3E");
+  --art-scroll:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 100' preserveAspectRatio='xMaxYMax meet'%3E%3Crect x='30' y='20' width='84' height='62' rx='6' fill='%23fff' opacity='.8'/%3E%3Crect x='24' y='14' width='10' height='74' rx='5' fill='%23a8641a' opacity='.55'/%3E%3Crect x='110' y='14' width='10' height='74' rx='5' fill='%23a8641a' opacity='.55'/%3E%3Cg stroke='%232f6b52' stroke-width='3' stroke-linecap='round' opacity='.5'%3E%3Cpath d='M46 38h52M46 52h40M46 66h50'/%3E%3C/g%3E%3C/svg%3E");
+  --art-petal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 280'%3E%3Cg fill='%23f08aa0' opacity='.75'%3E%3Cellipse cx='20' cy='30' rx='5' ry='3' transform='rotate(30 20 30)'/%3E%3Cellipse cx='96' cy='80' rx='4.5' ry='2.8' transform='rotate(-40 96 80)'/%3E%3Cellipse cx='60' cy='150' rx='5' ry='3' transform='rotate(60 60 150)'/%3E%3Cellipse cx='122' cy='210' rx='4' ry='2.6' transform='rotate(-20 122 210)'/%3E%3Cellipse cx='30' cy='240' rx='4.5' ry='2.8' transform='rotate(15 30 240)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ===== v107 · more pictures and gentle movement ===== */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-4deg);opacity:1}100%{transform:scale(1) rotate(-4deg);opacity:1}}
+@keyframes fall{from{background-position:0 0,50px -60px}to{background-position:-40px 280px,10px 270px}}
+@keyframes mist{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+@keyframes bobp{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 4px 6px rgba(80,0,0,.3))}50%{filter:drop-shadow(0 0 12px rgba(255,170,60,.85))}}
+@keyframes swayb{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes driftx{0%,100%{transform:translateX(0)}50%{transform:translateX(-9px)}}
+@keyframes pop2{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* Home: falling blossom petals, drifting mist, stamped seal, glowing lanterns */
+.hhero::after{display:block!important;inset:0!important;border:0!important;border-radius:0!important;pointer-events:none;
+  background-image:var(--art-petal),var(--art-petal);background-size:140px 280px,210px 340px;background-repeat:repeat;animation:fall 22s linear infinite}
+.hwm{display:block!important;font-size:0!important;position:absolute;left:-10%!important;right:auto!important;top:44%!important;bottom:auto!important;width:120%;height:46px;
+  background:var(--art-cloud) 0 0/auto 100% repeat-x;opacity:.5;filter:grayscale(1) brightness(3);animation:mist 18s ease-in-out infinite alternate}
+.hseal{animation:stamp .6s ease backwards .1s}
+.top .seal{animation:stamp .6s ease backwards}
+.hlan{animation:sway 5s ease-in-out infinite,glow 3.2s ease-in-out infinite!important}
+/* a little panda by the heading */
+.hsec::before{content:"";flex:0 0 38px;height:38px;background:var(--art-panda) center/contain no-repeat;animation:bobp 3.4s ease-in-out infinite}
+
+/* the four Home buttons each carry a picture */
+.hcw{display:none!important}
+.hc0{background:var(--art-bamboo) right bottom/78% auto no-repeat,linear-gradient(150deg,#e3f4ea,#c4e4d3)!important}
+.hc1{background:var(--art-brush) right bottom/84% auto no-repeat,linear-gradient(150deg,#fff0d6,#fbd9a8)!important}
+.hc2{background:var(--art-lotus) right bottom/84% auto no-repeat,linear-gradient(150deg,#f2e8f8,#dccced)!important}
+.hc3{background:var(--art-paper) right bottom/84% auto no-repeat,linear-gradient(150deg,#e6edfa,#cbd7f0)!important}
+
+/* pictures inside pages */
+.h2head{background:var(--art-bamboo) right bottom/150px auto no-repeat,#fff!important}
+.anext{background:var(--art-cloud) right top/150px auto no-repeat,#fff!important}
+.hnext{background:var(--art-plum) right top/130px auto no-repeat,#fff!important}
+.hguide{background:var(--art-scroll) right bottom/110px auto no-repeat,rgba(255,255,255,.6)!important}
+
+/* title-bar pictures move a little */
+.top::before{transform-origin:100% 100%;animation:swayb 7s ease-in-out infinite}
+body[data-tab="p"] .top::before{animation:floaty 5s ease-in-out infinite}
+body[data-tab="a"] .top::before{animation:driftx 9s ease-in-out infinite}
+body[data-tab="b"] .top::before,body[data-tab="u"] .top::before{animation:floaty 4.5s ease-in-out infinite}
+.tban::before{animation:driftx 12s ease-in-out infinite}
+
+/* cards and rows rise in one after another; progress bars grow */
+.hcard,.h2lesson,.b-hub .b-tile,.acourse,.num,.b-card,.acard,.hnext{animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
+.hcard:nth-child(2),.h2lesson:nth-child(2),.b-hub .b-tile:nth-child(2),.acourse:nth-child(2),.num:nth-child(2),.b-card:nth-child(2),.acard:nth-child(2){animation-delay:55ms}
+.hcard:nth-child(3),.h2lesson:nth-child(3),.b-hub .b-tile:nth-child(3),.acourse:nth-child(3),.num:nth-child(3),.b-card:nth-child(3),.acard:nth-child(3){animation-delay:110ms}
+.hcard:nth-child(4),.h2lesson:nth-child(4),.b-hub .b-tile:nth-child(4),.acourse:nth-child(4),.num:nth-child(4),.b-card:nth-child(4),.acard:nth-child(4){animation-delay:165ms}
+.hcard:nth-child(5),.h2lesson:nth-child(5),.b-hub .b-tile:nth-child(5),.acourse:nth-child(5),.num:nth-child(5),.b-card:nth-child(5),.acard:nth-child(5){animation-delay:220ms}
+.hcard:nth-child(6),.h2lesson:nth-child(6),.b-hub .b-tile:nth-child(6),.acourse:nth-child(6),.num:nth-child(6),.b-card:nth-child(6),.acard:nth-child(6){animation-delay:275ms}
+.hcard:nth-child(7),.h2lesson:nth-child(7),.b-hub .b-tile:nth-child(7),.acourse:nth-child(7),.num:nth-child(7),.b-card:nth-child(7),.acard:nth-child(7){animation-delay:330ms}
+.hcard:nth-child(8),.h2lesson:nth-child(8),.b-hub .b-tile:nth-child(8),.acourse:nth-child(8),.num:nth-child(8),.b-card:nth-child(8),.acard:nth-child(8){animation-delay:385ms}
+.hcard:nth-child(9),.h2lesson:nth-child(9),.b-hub .b-tile:nth-child(9),.acourse:nth-child(9),.num:nth-child(9),.b-card:nth-child(9),.acard:nth-child(9){animation-delay:440ms}
+.hcard:nth-child(10),.h2lesson:nth-child(10),.b-hub .b-tile:nth-child(10),.acourse:nth-child(10),.num:nth-child(10),.b-card:nth-child(10),.acard:nth-child(10){animation-delay:495ms}
+
+.hbar i,.h2lesson u,.hbt+i{transform-origin:left;animation:grow .9s .2s ease backwards}
+.h2opt.ok{animation:pop2 .45s ease}
+.h2opt.no{animation:shake .45s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* keep pictures clear of the words */
+.hc0{background-size:58% auto,auto!important}
+.hc1,.hc2,.hc3{background-size:62% auto,auto!important}
+.hcard>*{position:relative;z-index:1}
+.hcs{max-width:74%}
+.anext{background-size:96px auto,auto!important;background-position:right 8px top 6px,0 0!important}
+.hnext{background-size:92px auto,auto!important;background-position:right 4px top 2px,0 0!important}
+.hnext .hnl{position:relative}
+.h2head{background-size:110px auto,auto!important}
+.hguide{background-size:84px auto,auto!important}

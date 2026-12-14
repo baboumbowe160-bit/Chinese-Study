@@ -13,7 +13,7 @@
   let classState = store.get("classState", {});   // per class assignment: { done, work }
   let course = store.get("aCourse", "all");
   const courseName = c => { const x = COURSES.find(k => k[0] === c); return x ? x[1] + " · " + x[2] : "Not sorted"; };
-  let viewId = null, viewNav = null;   // the one assignment shown on its own page (null = the list)
+  let viewId = store.get("viewId", null), viewNav = null;   // the one assignment shown on its own page (null = the list)
   const open = { has: id => id === viewId };
   let editing = null;
   const save = () => store.set("assignments", list);
@@ -378,9 +378,9 @@
   function openView(id) {
     if (!findA(id)) return;
     if (viewId === null && window.CSNav) viewNav = CSNav.push(() => { viewNav = null; showList(); });
-    viewId = id; render(); window.scrollTo(0, 0); const pa = $("paneA"); if (pa) pa.scrollTop = 0;
+    viewId = id; store.set("viewId", id); render(); window.scrollTo(0, 0); const pa = $("paneA"); if (pa) pa.scrollTop = 0;
   }
-  function showList() { const was = viewId; viewId = null; render(); const el2 = was && document.getElementById("acard-" + was); if (el2) el2.scrollIntoView({ block: "center" }); }
+  function showList() { const was = viewId; viewId = null; store.set("viewId", null); render(); const el2 = was && document.getElementById("acard-" + was); if (el2) el2.scrollIntoView({ block: "center" }); }
   function closeView() { if (!(window.CSNav && CSNav.done(viewNav))) { viewNav = null; showList(); } }
   // the most recent class assignment that is not finished yet
   function nextUp() {
@@ -415,7 +415,7 @@
       bar.append(bk, where); box.append(bar, card(one));
       return;
     }
-    if (viewId !== null) viewId = null;
+    if (viewId !== null) { viewId = null; store.set("viewId", null); }
     const match = a => !q || [a.title, a.task, a.work, "assignment " + a.n, courseName(a.course)].join(" ").toLowerCase().includes(q);
     const inCourse = a => course === "all" || a.course === course;
     const cls = CLASS.map(view).filter(inCourse).filter(match).sort((x, y) => (x.course || "").localeCompare(y.course || "") || (x.n || 0) - (y.n || 0));

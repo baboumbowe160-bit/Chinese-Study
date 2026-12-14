@@ -136,6 +136,7 @@
 
   /* ---------- state ---------- */
   let st = { book: ls.get("courseBook", "hsk1"), n: 0, sec: null, view: "list" };
+  { const cv = ls.get("courseView", null); if (cv && cv.n) st = { book: cv.book, n: cv.n, sec: cv.sec || null, view: "lesson" }; }
   const pane = () => B().$("cpane");
 
   function top(title, sub) {
@@ -146,7 +147,7 @@
   let lTok = null;
   function list() {
     if (st.view === "lesson" && lTok && window.CSNav && !CSNav.restoring) { const t = lTok; lTok = null; if (CSNav.done(t)) return; }
-    lTok = null;
+    lTok = null; ls.set("courseView", null);
     const b = B(), p = pane(); p.innerHTML = ""; st.view = "list"; window.scrollTo && window.scrollTo(0, 0);
     p.append(top("Courses", "Pick a book, then a lesson. Each lesson has everything in one place."));
     const tabs = b.el("div", "crs-seg");
@@ -172,7 +173,7 @@
   function lesson(book, n, sec) {
     const b = B(), L = lessonData(book, n); if (!L) return list();
     st = { book, n, view: "lesson", sec: sec || (book === "hsk2" && L.text ? "text" : "words") };
-    ls.set("courseBook", book); ls.set("lastLesson", { book, n });
+    ls.set("courseBook", book); ls.set("lastLesson", { book, n }); ls.set("courseView", { book, n, sec: st.sec });
     if (!lTok && window.CSNav && !CSNav.restoring) lTok = CSNav.push(() => { lTok = null; list(); }, "lesson");
     const p = pane(); p.innerHTML = ""; window.scrollTo && window.scrollTo(0, 0);
     const back = b.el("button", "crs-back", "‹ " + BOOKS[book].name + " lessons"); back.onclick = list; p.append(back);
@@ -189,7 +190,7 @@
     const secs = book === "hsk2" && L.text ? [["text", "Text"], ["words", "Words"], ["notes", "Notes"], ["quiz", "Quiz"], ["write", "Write"]] : [["words", "Words"], ["quiz", "Quiz"], ["write", "Write"]];
     const bar = b.el("div", "crs-tabs"), body = b.el("div", "crs-body");
     function show(k) {
-      st.sec = k; body.innerHTML = ""; [...bar.children].forEach(x => x.classList.toggle("on", x.dataset.k === k));
+      st.sec = k; ls.set("courseView", { book, n, sec: k }); body.innerHTML = ""; [...bar.children].forEach(x => x.classList.toggle("on", x.dataset.k === k));
       const P = passed();
       if (k === "text") L.text.dialogues.forEach(d => body.append(dialogueCard(n, d, P)));
       else if (k === "words") body.append(wordsCard(L, P));
@@ -266,4 +267,6 @@
   function render() { if (st.view === "lesson" && st.n) lesson(st.book, st.n, st.sec); else list(); }
   window.CSCourses = { render, open, last: () => ls.get("lastLesson", null), lessonTitle: (book, n) => { const L = lessonData(book, n); return L ? L.zh : ""; } };
   window.CSHsk2 = { page: () => open("hsk2"), lesson: n => open("hsk2", n) };
+  // reopened on Lessons (after a refresh): draw it now, this file loads after the start-up code
+  if (document.body && document.body.dataset.tab === "c") try { render(); } catch (e) {}
 })();
