@@ -35,10 +35,10 @@
       b.append(hero);
       b.append(el("p", null, "学伴 xuébàn – your study partner for learning Chinese from zero, made for students using HSK Standard Course 1."));
       const ul = el("ul", "ob-list");
-      [["课", "Courses", "every lesson of HSK 1 and HSK 2: text, words, grammar notes and a quiz"],
-       ["写", "Practise", "write any word with stroke order, tracing and real voices"],
+      [["课", "Lessons", "every lesson of HSK 1 and HSK 2: text, words, grammar notes and a quiz"],
+       ["写", "Write", "write any word with stroke order, tracing and real voices"],
        ["作", "Homework", "keep your class assignments and photos of your written work"],
-       ["库", "Library", "sounds, numbers, maths, money, radicals, phrases, dates, your Chinese name and games"]].forEach(([z, n, d]) => {
+       ["库", "More", "sounds, numbers, maths, money, radicals, phrases, dates, your Chinese name and games"]].forEach(([z, n, d]) => {
         const li = el("li"); li.append(el("span", "stamp", z)); const t = el("span"); t.append(el("b", null, n), " – " + d); li.append(t); ul.append(li);
       });
       b.append(ul);
@@ -89,10 +89,10 @@
     show(b => {
       b.append(dots(STEPS, 3), el("h2", null, "How to use the app"));
       const tips = [
-        ["课", "Courses", "Choose HSK 1 or HSK 2, then a lesson. Read the text, learn the words, study the grammar notes and take the quiz."],
-        ["写", "Practise", "Pick a lesson and a word. Watch the stroke order, tap Next stroke to copy it on paper, Trace with your finger, then Test yourself."],
+        ["课", "Lessons", "Choose HSK 1 or HSK 2, then a lesson. Read the text, learn the words, study the grammar notes and take the quiz."],
+        ["写", "Write", "Pick a lesson and a word. Watch the stroke order, tap Next stroke to copy it on paper, Trace with your finger, then Test yourself."],
         ["作", "Homework", "Tap ＋ New to save each assignment. Add photos of your written work. Search old assignments any time."],
-        ["库", "Library", "Sounds and tones, numbers, maths, money, radicals, phrases, dates, your Chinese name and games. New to Chinese? Start with Sounds."],
+        ["库", "More", "Sounds and tones, numbers, maths, money, radicals, phrases, dates, your Chinese name and games. New to Chinese? Start with Sounds."],
       ];
       const ul = el("div", "ob-tour");
       tips.forEach(([z, n, d]) => { const r = el("div", "ob-tip"); r.append(el("span", "stamp", z)); const t = el("div"); t.append(el("b", null, n), el("p", null, d)); r.append(t); ul.append(r); });

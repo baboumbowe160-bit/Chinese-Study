@@ -89,7 +89,7 @@
   const USECS = [["name", "名", "My name"], ["dates", "日", "Dates & time"], ["words", "词", "Word lab"]];
   function header(title, zh) {
     const frag = document.createDocumentFragment();
-    if (window.CSBanner) frag.append(CSBanner(curSec, title, zh, "Library", () => { if (window.CSTab) CSTab("b"); }));
+    if (window.CSBanner) frag.append(CSBanner(curSec, title, zh, "More", () => { if (window.CSTab) CSTab("b"); }));
     const wrap = el("div", "b-head");
     const bar = el("div", "topicbar");
     USECS.forEach(([id, ch, n]) => { const b = el("button", "tb" + (id === curSec ? " on" : "")); b.append(el("span", "tb-z", ch), " " + n); b.onclick = () => go(id); bar.append(b); });

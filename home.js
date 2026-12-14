@@ -10,9 +10,9 @@
   const tab = t => window.CSTab && CSTab(t);
 
   const BIG = [
-    ["课", "Courses", "HSK 1 and HSK 2: the text, words and notes of every lesson.", () => tab("c")],
-    ["写", "Practise writing", "Pick a word, watch the strokes, trace it, then test yourself.", () => tab("p")],
-    ["库", "Library", "Sounds, numbers, maths, money, radicals, phrases and games.", () => tab("b")],
+    ["课", "Lessons", "HSK 1 and HSK 2: the text, words and notes of every lesson.", () => tab("c")],
+    ["写", "Write characters", "Pick a word, watch the strokes, trace it, then test yourself.", () => tab("p")],
+    ["库", "More", "Sounds, numbers, maths, money, radicals, phrases and games.", () => tab("b")],
     ["考", "Get ready for the test", "Class dialogue, “What do you want to buy?” and describe a picture.", () => {
       const s = (window.SETS || []).find(x => x[0] === "C4"); const w = s && s[3][0];
       if (w && window.CSWrite) CSWrite.open("C4", w[0]); else tab("p");
@@ -89,10 +89,10 @@
     d.append(el("summary", null, "New here? How to use this app"));
     const ol = el("ol");
     [["Home", "shows your next homework and the main things to do."],
-     ["Courses", "has every lesson of HSK 1 and HSK 2: text, words, grammar notes and a quiz."],
-     ["Practise", "is where you watch, trace and test a word. Choose a lesson, then a word."],
+     ["Lessons", "has every lesson of HSK 1 and HSK 2: text, words, grammar notes and a quiz."],
+     ["Write", "is where you watch, trace and test a word. Choose a lesson, then a word."],
      ["Homework", "has every assignment from class. Open one, practise the words, then tick them off."],
-     ["Library", "has sounds, numbers, maths, money, radicals, phrases, games and more."]].forEach(([b, t]) => { const li = el("li"); li.append(el("b", null, b + " "), document.createTextNode(t)); ol.append(li); });
+     ["More", "has sounds, numbers, maths, money, radicals, phrases, games and more."]].forEach(([b, t]) => { const li = el("li"); li.append(el("b", null, b + " "), document.createTextNode(t)); ol.append(li); });
     d.append(ol);
     const ok = el("button", "ghost", "Got it – hide this"); ok.onclick = () => { store.set("homeGuideHide", true); d.open = false; ok.hidden = true; };
     if (!hide) d.append(ok);

@@ -148,7 +148,7 @@
   function hub() {
     const p = $("bpane"); p.innerHTML = "";
     const intro = el("div", "b-intro");
-    intro.append(el("h2", null, "Library"), el("p", null, "Tools and extras, in five groups. New to Chinese? Start with Sounds."));
+    intro.append(el("h2", null, "More"), el("p", null, "Tools and extras, in five groups. New to Chinese? Start with Sounds."));
     p.append(intro);
     const row = ([id, uid, ch0, name0, sub0], n) => {
       const sec = SECTIONS.find(x => x[0] === id);
@@ -192,7 +192,7 @@
   }
   function header(title, zh) {
     const frag = document.createDocumentFragment();
-    frag.append(banner(curSec, title, zh, "Library", () => go("hub")));
+    frag.append(banner(curSec, title, zh, "More", () => go("hub")));
     const wrap = el("div", "b-head");
     // jump straight to any other topic
     const bar = el("div", "topicbar"); bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "Topics");

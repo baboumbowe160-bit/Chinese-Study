@@ -286,3 +286,19 @@ body[data-tab="b"] .pgt::before,body[data-tab="u"] .pgt::before{content:"Library
 #paneP .voices button{border-radius:999px}
 #cpane .b-intro h2,#bpane .b-hub .b-intro h2{display:none}
 #cpane .b-intro,#bpane .b-hub .b-intro{margin-top:2px}
+
+/* ===== v105 · plainer, friendlier tabs ===== */
+.dock{border:0;border-top:1px solid #ead7c9;border-radius:0;left:0;right:0;bottom:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:#fffdf9;box-shadow:0 -2px 12px rgba(120,60,40,.08);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (min-width:600px){.dock{left:50%;right:auto;width:560px;transform:translateX(-50%);border:1px solid #ead7c9;border-bottom:0;border-radius:18px 18px 0 0}}
+.dock button{gap:3px;font-size:.72rem;font-weight:600;color:#8a7468}
+.dock .stamp,.dock button[aria-selected="true"] .stamp{width:auto!important;height:auto!important;border:0;background:none!important;box-shadow:none!important;transform:none!important;border-radius:0;color:inherit}
+.dock .stamp svg{width:25px;height:25px;display:block}
+.dock button[aria-selected="true"]{color:#b3141b}
+.dock button[aria-selected="true"] .stamp svg{stroke-width:2.2}
+.dock button[aria-selected="true"] .dl{font-weight:800}
+.dock button[aria-selected="true"]::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#c4161f}
+.dock button{position:relative}
+.pgt::after{letter-spacing:.04em}
+body[data-tab="c"] .pgt::before{content:"Lessons"}
+body[data-tab="p"] .pgt::before{content:"Write"}
+body[data-tab="b"] .pgt::before,body[data-tab="u"] .pgt::before{content:"More"}
