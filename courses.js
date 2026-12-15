@@ -124,6 +124,9 @@
           if (done) return; done = true; tot++; const ok = o === w; if (ok) right++;
           bt.classList.add(ok ? "ok" : "no"); if (!ok) [...g.children].find(x => x.textContent === w.en).classList.add("ok");
           score.textContent = "Score: " + right + " / " + tot;
+          const YES = ["太好了！ Great!", "对了！ Correct!", "真棒！ Well done!", "很好！ Very good!"], NO = ["没关系！ Never mind, try the next one.", "加油！ Keep going!"];
+          const say2 = ok ? (right % 5 === 0 ? "你真棒！ " + right + " right!" : YES[tot % YES.length]) : NO[tot % NO.length];
+          const ch = b.el("div", "cheer " + (ok ? "yes" : "no")); ch.append(b.el("span", "pnd"), b.el("span", null, say2)); box.append(ch);
           const nx = b.el("button", "ghost", "Next ›"); nx.onclick = next; box.append(nx);
         };
         g.append(bt);

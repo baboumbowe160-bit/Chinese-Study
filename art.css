@@ -25,7 +25,7 @@ body,button,input,select,textarea{font-family:var(--f-body)}
 .hsec,.b-grp,.hct,.hnext b,.b-intro h2,.pgt::before,.tbtx h2,.b-card h3,.h2big,.lessontitle{font-weight:700;letter-spacing:-.005em}
 
 /* ---- title bar: soft pastel with a small ink picture ---- */
-.top{position:sticky;overflow:hidden;background:linear-gradient(110deg,var(--tint) 0%,var(--tint2) 100%)!important;background-image:none!important;
+.top{position:sticky;overflow:hidden;background:linear-gradient(110deg,var(--tint) 0%,var(--tint2) 100%)!important;
   border-radius:0 0 26px 26px;box-shadow:0 8px 22px rgba(70,45,30,.10);border:0}
 .top::before{content:"";position:absolute;inset:0;background:var(--art) right bottom/auto 100% no-repeat;opacity:.95;pointer-events:none}
 .top .profile{position:relative}
@@ -216,3 +216,18 @@ body[data-tab="b"] .top::before,body[data-tab="u"] .top::before{animation:floaty
 .hnext .hnl{position:relative}
 .h2head{background-size:110px auto,auto!important}
 .hguide{background-size:84px auto,auto!important}
+
+/* panda cheers you on in quizzes */
+@keyframes cheerjump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-12px) scale(1.12) rotate(-6deg)}70%{transform:translateY(0) scale(.95)}100%{transform:none}}
+.cheer{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:8px 14px 8px 10px;border-radius:18px;font-weight:700;animation:rise .35s ease backwards}
+.cheer.yes{background:#e3f4ea;color:#2f6b52}.cheer.no{background:#eaeffa;color:#44559a}
+.cheer .pnd{flex:0 0 46px;height:46px;background:var(--art-panda) center/contain no-repeat}
+.cheer.yes .pnd{animation:cheerjump .7s ease}
+.cheer.no .pnd{filter:saturate(.7);animation:bobp 2.4s ease-in-out infinite}
+/* leftover gold pills become soft */
+.nu-ch{background:#fdebcf!important;box-shadow:none!important;color:#8a5212!important}
+.h2opt{background:#fff!important;box-shadow:0 1px 3px rgba(70,45,30,.16)!important;color:var(--ink)!important;border-radius:16px!important;padding:11px 14px!important}
+.h2opt.ok{background:#d9f2cf!important;box-shadow:inset 0 0 0 2px #5aa84a!important;color:#1d6b24!important}
+.h2opt.no{background:#ffdcd8!important;box-shadow:inset 0 0 0 2px #d4202a!important;color:#9b0f1c!important}
+.nu-chip{background:#fff!important;box-shadow:var(--shadow-s)!important;border-radius:14px!important}
+.nu-chip.on,.nu-chip:active{background:#fdebcf!important}
