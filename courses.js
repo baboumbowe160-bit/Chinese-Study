@@ -17,7 +17,7 @@
   function lessonData(book, n) {
     if (book === "hsk1") {
       const s = (window.SETS || []).find(x => x[0] === String(n)); if (!s) return null;
-      return { id: String(n), zh: s[1], en: s[2], words: s[3].map(w => ({ zh: w[0], py: w[1], en: w[2], pos: "", tag: "" })) };
+      return { id: String(n), zh: s[1], en: s[2], words: s[3].map(w => ({ zh: w[0], py: w[1], en: w[2], pos: "", tag: "" })), text: window.HSK1L && HSK1L[n] };
     }
     const L = window.HSK2 && HSK2[n]; if (!L) return null;
     return { id: "K" + n, zh: L.zh, en: L.en, words: L.words, page: PAGES2[n - 1], text: window.HSK2L && HSK2L[n] };
@@ -41,7 +41,7 @@
     r.append(sp, t, b.sayBtn(btn => say(l.zh, btn), "Listen"));
     return r;
   }
-  function dialogueCard(n, d, P) {
+  function dialogueCard(n, d, P, setId) {
     const b = B(), c = b.el("div", "b-card h2dlg");
     const h = b.el("h3", null, "Text " + d.no + " · " + d.title_zh); h.append(b.el("small", "h2sub", "  " + d.title_en)); c.append(h);
     d.lines.forEach(l => c.append(lineRow(l)));
@@ -55,7 +55,7 @@
     c.append(all);
     if (d.new_words && d.new_words.length) {
       const nw = b.el("div", "h2nw"); nw.append(b.el("h4", null, "New words"));
-      d.new_words.forEach(w => nw.append(row({ zh: w.zh, py: w.py, en: w.en, pos: w.pos, tag: w.star ? "s" : "" }, "K" + n, w.no)));
+      d.new_words.forEach(w => nw.append(row({ zh: w.zh, py: w.py, en: w.en, pos: w.pos, tag: w.star ? "s" : "" }, setId || ("K" + n), w.no)));
       c.append(nw);
     }
     if (d.proper_nouns && d.proper_nouns.length) {
@@ -158,7 +158,7 @@
     p.append(tabs);
     if (st.book === "find") { p.append(finder()); return; }
     const bk = BOOKS[st.book], P = passed();
-    p.append(b.el("p", "hint", bk.sub + (st.book === "hsk2" ? " · text, words, grammar notes, quiz" : " · words, quiz, writing")));
+    p.append(b.el("p", "hint", bk.sub + (st.book === "hsk2" || window.HSK1L ? " · text, words, grammar notes, quiz" : " · words, quiz, writing")));
     const g = b.el("div", "h2grid");
     for (let n = 1; n <= 15; n++) {
       const L = lessonData(st.book, n); if (!L) continue;
@@ -175,7 +175,7 @@
   /* ---------- one lesson ---------- */
   function lesson(book, n, sec) {
     const b = B(), L = lessonData(book, n); if (!L) return list();
-    st = { book, n, view: "lesson", sec: sec || (book === "hsk2" && L.text ? "text" : "words") };
+    st = { book, n, view: "lesson", sec: sec || (L.text ? "text" : "words") };
     ls.set("courseBook", book); ls.set("lastLesson", { book, n }); ls.set("courseView", { book, n, sec: st.sec });
     if (!lTok && window.CSNav && !CSNav.restoring) lTok = CSNav.push(() => { lTok = null; list(); }, "lesson");
     const p = pane(); p.innerHTML = ""; window.scrollTo && window.scrollTo(0, 0);
@@ -190,12 +190,12 @@
     [["h2py", "Pinyin"], ["h2en", "English"]].forEach(([k, t]) => { const x = b.el("button", "nu-ch" + (pref(k, true) ? " h2on" : ""), t); x.title = "Show or hide " + t; x.onclick = () => { ls.set(k, !pref(k, true)); x.classList.toggle("h2on", pref(k, true)); applyPrefs(root); }; tg.append(x); });
     if (L.text) head.append(tg);
     root.append(head);
-    const secs = book === "hsk2" && L.text ? [["text", "Text"], ["words", "Words"], ["notes", "Notes"], ["quiz", "Quiz"], ["write", "Write"]] : [["words", "Words"], ["quiz", "Quiz"], ["write", "Write"]];
+    const secs = L.text ? [["text", "Text"], ["words", "Words"], ["notes", "Notes"], ["quiz", "Quiz"], ["write", "Write"]] : [["words", "Words"], ["quiz", "Quiz"], ["write", "Write"]];
     const bar = b.el("div", "crs-tabs"), body = b.el("div", "crs-body");
     function show(k) {
       st.sec = k; ls.set("courseView", { book, n, sec: k }); body.innerHTML = ""; [...bar.children].forEach(x => x.classList.toggle("on", x.dataset.k === k));
       const P = passed();
-      if (k === "text") L.text.dialogues.forEach(d => body.append(dialogueCard(n, d, P)));
+      if (k === "text") L.text.dialogues.forEach(d => body.append(dialogueCard(n, d, P, L.id)));
       else if (k === "words") body.append(wordsCard(L, P));
       else if (k === "notes") {
         const D = L.text; if (D.notes && D.notes.length) D.notes.forEach(nt => body.append(noteCard(nt)));
