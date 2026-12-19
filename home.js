@@ -41,6 +41,8 @@
     const c1 = el("span", "hchip"); c1.append(el("b", null, "✍"), document.createTextNode(" " + (passed || "Start practising")));
     const c2 = el("span", "hchip"); c2.append(el("b", null, "📚"), document.createTextNode(" " + (todo ? todo + " homework to do" : "Homework done")));
     stats.append(c1, c2);
+    const sk = window.CSStreak ? CSStreak.get() : 0;
+    if (sk) { const c3 = el("span", "hchip"); c3.append(el("b", null, "🔥"), document.createTextNode(" " + sk + "-day streak")); stats.append(c3); }
     hero.append(wm, lan, who, stats);
     p.append(hero);
 
@@ -77,6 +79,12 @@
       p.append(ct);
     }
 
+    // flashcards
+    const fc = el("button", "hsearch");
+    fc.append(el("span", "hsi", "🃏"), el("span", null, "Flashcards"), el("small", null, "10 words a day · HSK 1 and 2"));
+    fc.onclick = () => { if (window.CSCourses && CSCourses.cards) CSCourses.cards(); tab("c"); };
+    p.append(fc);
+
     // search
     const sr = el("button", "hsearch");
     sr.append(el("span", "hsi", "🔎"), el("span", null, "Look up a word"), el("small", null, "Chinese, pinyin or English"));
@@ -89,7 +97,7 @@
     d.append(el("summary", null, "New here? How to use this app"));
     const ol = el("ol");
     [["Home", "shows your next homework and the main things to do."],
-     ["Lessons", "has every lesson of HSK 1 and HSK 2: text, words, grammar notes and a quiz."],
+     ["Lessons", "has every lesson of HSK 1 and HSK 2: text, words, grammar notes, practice from the book, a quiz, and flashcards."],
      ["Write", "is where you watch, trace and test a word. Choose a lesson, then a word."],
      ["Homework", "has every assignment from class. Open one, practise the words, then tick them off."],
      ["More", "has sounds, numbers, maths, money, radicals, phrases, games and more."]].forEach(([b, t]) => { const li = el("li"); li.append(el("b", null, b + " "), document.createTextNode(t)); ol.append(li); });

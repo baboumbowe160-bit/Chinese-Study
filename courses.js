@@ -138,7 +138,7 @@
 
 
   /* ---------- state ---------- */
-  let st = { book: ls.get("courseBook", "hsk1"), n: 0, sec: null, view: "list" };
+  let st = { book: ls.get("courseTab", ls.get("courseBook", "hsk1")), n: 0, sec: null, view: "list" };
   { const cv = ls.get("courseView", null); if (cv && cv.n) st = { book: cv.book, n: cv.n, sec: cv.sec || null, view: "lesson" }; }
   const pane = () => B().$("cpane");
 
@@ -154,9 +154,10 @@
     const b = B(), p = pane(); p.innerHTML = ""; st.view = "list"; window.scrollTo && window.scrollTo(0, 0);
     p.append(top("Courses", "Pick a book, then a lesson. Each lesson has everything in one place."));
     const tabs = b.el("div", "crs-seg");
-    [["hsk1", "HSK 1"], ["hsk2", "HSK 2"], ["find", "Find a word"]].forEach(([k, t]) => { const x = b.el("button", "crs-segb" + (st.book === k ? " on" : ""), t); x.onclick = () => { st.book = k; if (k !== "find") ls.set("courseBook", k); list(); }; tabs.append(x); });
+    [["hsk1", "HSK 1"], ["hsk2", "HSK 2"], ["cards", "Cards"], ["find", "Find"]].forEach(([k, t]) => { const x = b.el("button", "crs-segb" + (st.book === k ? " on" : ""), t); x.onclick = () => { st.book = k; if (k !== "find" && k !== "cards") ls.set("courseBook", k); ls.set("courseTab", k); list(); }; tabs.append(x); });
     p.append(tabs);
     if (st.book === "find") { p.append(finder()); return; }
+    if (st.book === "cards") { p.append(window.CSFlash ? CSFlash.render() : b.el("p", "hint", "Flashcards are not available.")); return; }
     const bk = BOOKS[st.book], P = passed();
     p.append(b.el("p", "hint", bk.sub + (st.book === "hsk2" || window.HSK1L ? " · text, words, grammar notes, quiz" : " · words, quiz, writing")));
     const g = b.el("div", "h2grid");
@@ -190,7 +191,8 @@
     [["h2py", "Pinyin"], ["h2en", "English"]].forEach(([k, t]) => { const x = b.el("button", "nu-ch" + (pref(k, true) ? " h2on" : ""), t); x.title = "Show or hide " + t; x.onclick = () => { ls.set(k, !pref(k, true)); x.classList.toggle("h2on", pref(k, true)); applyPrefs(root); }; tg.append(x); });
     if (L.text) head.append(tg);
     root.append(head);
-    const secs = L.text ? [["text", "Text"], ["words", "Words"], ["notes", "Notes"], ["quiz", "Quiz"], ["write", "Write"]] : [["words", "Words"], ["quiz", "Quiz"], ["write", "Write"]];
+    const exSet = book === "hsk1" ? "HSK1EX" : "HSK2EX", hasEx = window.CSPractice && CSPractice.has(exSet, n);
+    const secs = L.text ? [["text", "Text"], ["words", "Words"], ["notes", "Notes"]].concat(hasEx ? [["practice", "Practice"]] : [], [["quiz", "Quiz"], ["write", "Write"]]) : [["words", "Words"], ["quiz", "Quiz"], ["write", "Write"]];
     const bar = b.el("div", "crs-tabs"), body = b.el("div", "crs-body");
     function show(k) {
       st.sec = k; ls.set("courseView", { book, n, sec: k }); body.innerHTML = ""; [...bar.children].forEach(x => x.classList.toggle("on", x.dataset.k === k));
@@ -201,6 +203,7 @@
         const D = L.text; if (D.notes && D.notes.length) D.notes.forEach(nt => body.append(noteCard(nt)));
         if (D.extra && D.extra.length) { body.append(b.el("h2", "h2sec", "Pronunciation, characters and more")); body.append(extraCards(D.extra)); }
       } else if (k === "quiz") { const q = quiz(L.words); q.classList.add("h2quiz"); body.append(q); }
+      else if (k === "practice") body.append(CSPractice.render(book + n, window[exSet][n]));
       else if (k === "write") body.append(writeCard(L));
       applyPrefs(root);
       if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start" });
@@ -268,7 +271,7 @@
     if (n) lesson(book, n, sec); else { st.book = book || st.book; list(); }
   }
   function render() { if (st.view === "lesson" && st.n) lesson(st.book, st.n, st.sec); else list(); }
-  window.CSCourses = { render, open, last: () => ls.get("lastLesson", null), lessonTitle: (book, n) => { const L = lessonData(book, n); return L ? L.zh : ""; } };
+  window.CSCourses = { render, open, cards: () => { st = { book: "cards", n: 0, sec: null, view: "list" }; ls.set("courseTab", "cards"); }, last: () => ls.get("lastLesson", null), lessonTitle: (book, n) => { const L = lessonData(book, n); return L ? L.zh : ""; } };
   window.CSHsk2 = { page: () => open("hsk2"), lesson: n => open("hsk2", n) };
   // reopened on Lessons (after a refresh): draw it now, this file loads after the start-up code
   if (document.body && document.body.dataset.tab === "c") try { render(); } catch (e) {}
