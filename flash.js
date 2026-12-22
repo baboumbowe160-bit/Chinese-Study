@@ -22,6 +22,7 @@
   function bank() {
     const out = [];
     (window.SETS || []).filter(s => /^\d+$/.test(s[0])).forEach(s => s[3].forEach(w => out.push({ zh: w[0], py: w[1], en: w[2], book: "HSK 1", n: +s[0] })));
+    (window.SETS || []).filter(s => !/^\d+$/.test(s[0]) && s[0] !== "HN").forEach(s => s[3].forEach(w => { if (w[0].length <= 5 && !/[，。？ →]/.test(w[0]) && w[1] && w[2]) out.push({ zh: w[0], py: w[1], en: w[2], book: "Class", n: s[0] }); }));
     if (window.HSK2) for (let n = 1; n <= 15; n++) if (HSK2[n]) HSK2[n].words.forEach(w => out.push({ zh: w.zh, py: w.py, en: w.en, book: "HSK 2", n }));
     const seen = new Set(); return out.filter(w => { const k = w.zh + "|" + w.py; if (seen.has(k)) return false; seen.add(k); return true; });
   }
@@ -37,7 +38,7 @@
 
   function render() {
     const b = window.CSB, el = b.el, root = el("div", "fc-root");
-    const words = bank(), decks = [["all", "All words"], ["HSK 1", "HSK 1"], ["HSK 2", "HSK 2"]];
+    const words = bank(), decks = [["all", "All words"], ["HSK 1", "HSK 1"], ["HSK 2", "HSK 2"], ["Class", "Class & homework"]];
     let deck = ls.get("fcDeck", "all");
     const head = el("div", "b-card fc-head"); root.append(head);
     const stage = el("div", "fc-stage"); root.append(stage);
