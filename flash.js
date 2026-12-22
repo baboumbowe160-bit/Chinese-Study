@@ -22,7 +22,7 @@
   function bank() {
     const out = [];
     (window.SETS || []).filter(s => /^\d+$/.test(s[0])).forEach(s => s[3].forEach(w => out.push({ zh: w[0], py: w[1], en: w[2], book: "HSK 1", n: +s[0] })));
-    (window.SETS || []).filter(s => !/^\d+$/.test(s[0]) && s[0] !== "HN").forEach(s => s[3].forEach(w => { if (w[0].length <= 5 && !/[，。？ →]/.test(w[0]) && w[1] && w[2]) out.push({ zh: w[0], py: w[1], en: w[2], book: "Class", n: s[0] }); }));
+    (window.SETS || []).filter(s => /^(C\d?|H[1-9])$/.test(s[0])).forEach(s => s[3].forEach(w => { if (w[0].length <= 5 && !/[，。？ →]/.test(w[0]) && w[1] && w[2]) out.push({ zh: w[0], py: w[1], en: w[2], book: "Class", n: s[0] }); }));
     if (window.HSK2) for (let n = 1; n <= 15; n++) if (HSK2[n]) HSK2[n].words.forEach(w => out.push({ zh: w.zh, py: w.py, en: w.en, book: "HSK 2", n }));
     if (window.BASICS) {
       (BASICS.radicals || []).forEach(r => out.push({ zh: r.r, py: r.py, en: r.m + " (radical)", book: "Radicals", n: r.n }));
