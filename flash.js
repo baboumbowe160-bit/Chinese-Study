@@ -24,7 +24,11 @@
     (window.SETS || []).filter(s => /^\d+$/.test(s[0])).forEach(s => s[3].forEach(w => out.push({ zh: w[0], py: w[1], en: w[2], book: "HSK 1", n: +s[0] })));
     (window.SETS || []).filter(s => !/^\d+$/.test(s[0]) && s[0] !== "HN").forEach(s => s[3].forEach(w => { if (w[0].length <= 5 && !/[，。？ →]/.test(w[0]) && w[1] && w[2]) out.push({ zh: w[0], py: w[1], en: w[2], book: "Class", n: s[0] }); }));
     if (window.HSK2) for (let n = 1; n <= 15; n++) if (HSK2[n]) HSK2[n].words.forEach(w => out.push({ zh: w.zh, py: w.py, en: w.en, book: "HSK 2", n }));
-    const seen = new Set(); return out.filter(w => { const k = w.zh + "|" + w.py; if (seen.has(k)) return false; seen.add(k); return true; });
+    if (window.BASICS) {
+      (BASICS.radicals || []).forEach(r => out.push({ zh: r.r, py: r.py, en: r.m + " (radical)", book: "Radicals", n: r.n }));
+      (BASICS.numbers || []).forEach(x => out.push({ zh: x[0], py: x[1], en: "number " + x[2], book: "Numbers", n: 0 }));
+    }
+    const seen = new Set(); return out.filter(w => { const k = w.zh + "|" + w.py + (w.book === "Radicals" || w.book === "Numbers" ? "|" + w.book : ""); if (seen.has(k)) return false; seen.add(k); return true; });
   }
   const box = () => ls.get("cards", {});
   function pick(words, size) {
@@ -38,7 +42,7 @@
 
   function render() {
     const b = window.CSB, el = b.el, root = el("div", "fc-root");
-    const words = bank(), decks = [["all", "All words"], ["HSK 1", "HSK 1"], ["HSK 2", "HSK 2"], ["Class", "Class & homework"]];
+    const words = bank(), decks = [["all", "All words"], ["HSK 1", "HSK 1"], ["HSK 2", "HSK 2"], ["Class", "Class & homework"], ["Radicals", "Radicals"], ["Numbers", "Numbers"]];
     let deck = ls.get("fcDeck", "all");
     const head = el("div", "b-card fc-head"); root.append(head);
     const stage = el("div", "fc-stage"); root.append(stage);

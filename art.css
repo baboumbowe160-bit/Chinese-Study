@@ -288,3 +288,7 @@ body[data-tab="b"] .top::before,body[data-tab="u"] .top::before{animation:floaty
 .fc-ans{display:flex;gap:12px;width:100%}.fc-ans[hidden]{display:none}
 .fc-btn{flex:1;border:0;border-radius:16px;padding:14px;font-size:1.05rem;font-weight:700;cursor:pointer}
 .fc-btn.again{background:#fde3dc;color:#8a2a22}.fc-btn.got{background:#d9f2cf;color:#1d6b24}
+
+/* flashcard deck chooser: wrap to two rows so all six decks fit */
+.fc-root .crs-seg{display:flex;flex-wrap:wrap;gap:6px;border-radius:20px;padding:6px}
+.fc-root .crs-seg .crs-segb{flex:1 1 30%;min-width:0;padding:8px 4px;font-size:13px;white-space:normal;line-height:1.2}
