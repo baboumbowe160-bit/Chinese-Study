@@ -69,8 +69,8 @@
     const el = window.CSB.el, d = frame(ctx, i, "px-choose");
     d.append(el("div", "px-q", stem(it)));
     const opts = el("div", "px-opts");
-    it.opts.forEach((t, k) => {
-      const x = el("button", "px-opt", t);
+    shuffle(it.opts.map((t, k) => [t, k])).forEach(([t, k]) => {
+      const x = el("button", "px-opt", t); x.dataset.k = k;
       x.onclick = () => {
         if (d.done) return;
         if (k === it.a) { x.classList.add("ok"); [...opts.children].forEach(o => o.disabled = true); d.finish(/＿＿＿/.test(stem(it)) ? stem(it).replace("＿＿＿", it.opts[it.a]) : ""); }
@@ -79,7 +79,7 @@
       opts.append(x);
     });
     d.append(opts, d.msg);
-    if (d.done) { [...opts.children][it.a].classList.add("ok"); [...opts.children].forEach(o => o.disabled = true); d.msg.className = "px-msg yes"; d.msg.textContent = "✓ Done"; d.classList.add("ok"); }
+    if (d.done) { opts.querySelector('[data-k="' + it.a + '"]').classList.add("ok"); [...opts.children].forEach(o => o.disabled = true); d.msg.className = "px-msg yes"; d.msg.textContent = "✓ Done"; d.classList.add("ok"); }
     return d;
   }
 
