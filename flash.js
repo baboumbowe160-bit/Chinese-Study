@@ -59,7 +59,36 @@
       head.append(st);
       const go = el("button", "primarybtn fc-go", c.due + c.fresh ? "Start · 10 cards" : "All caught up 🎉");
       go.disabled = !(c.due + c.fresh); go.onclick = () => session(pick(list, 10)); head.append(go);
+      const sp = el("button", "fc-btn fc-speak", "🎤 Speaking practice · 10 words"); sp.type = "button"; sp.onclick = () => speakSession(shuffleAll(list.filter(x => x.zh.length <= 3)).slice(0, 10)); if (list.length) head.append(sp);
       const s = Streak.get(); head.append(el("p", "hint fc-streak", s ? "🔥 " + s + " day" + (s > 1 ? "s" : "") + " in a row" + (Streak.today() ? "" : " · study today to keep it") : "Study today to start your streak."));
+    }
+
+    const shuffleAll = a => a.slice().sort(() => Math.random() - .5);
+    function speakSession(queue) {
+      head.innerHTML = ""; stage.innerHTML = "";
+      let i = 0, good = 0; const total = queue.length;
+      const prog = el("div", "px-prog"), bar = el("i"); prog.append(bar); head.append(prog);
+      const info = el("div", "px-count", ""); head.append(info);
+      function next() {
+        stage.innerHTML = "";
+        if (i >= total) return end();
+        const w = queue[i]; let passed = false;
+        bar.style.width = Math.round(100 * i / total) + "%"; info.textContent = "Word " + (i + 1) + " of " + total;
+        const card = el("div", "fc-card on sp-card"); card.append(el("div", "fc-zh", w.zh), el("div", "fc-py", w.py), el("div", "fc-en", w.en));
+        stage.append(card);
+        const snd = b.sayBtn ? b.sayBtn(btn => window.CSSay && CSSay(w.zh, btn), "Listen") : null; if (snd) stage.append(snd);
+        const go = el("button", "primarybtn fc-go", "Skip"); go.type = "button";
+        stage.append(CSSpeak.widget(w.zh, w.py, ok => { if (ok && !passed) { passed = true; good++; go.textContent = "Next ▶"; } }));
+        go.onclick = () => { i++; next(); }; stage.append(go);
+        if (!CSSpeak.supported) stage.append(el("p", "sp-note", "Speaking practice needs Chrome on your phone."));
+      }
+      function end() {
+        head.innerHTML = ""; stage.innerHTML = "";
+        const c = el("div", "cheer yes"); c.append(el("span", "pnd"), el("span", null, "太好了！ " + good + " of " + total + " said well."));
+        stage.append(c); Streak.touch();
+        const more = el("button", "primarybtn fc-go", "Back to flashcards"); more.type = "button"; more.onclick = home; stage.append(more);
+      }
+      next();
     }
 
     function session(queue) {
@@ -91,7 +120,7 @@
         };
         again.onclick = () => grade(false); got.onclick = () => grade(true);
         answers.append(again, got);
-        stage.append(card); if (snd) stage.append(snd); stage.append(answers);
+        stage.append(card); if (snd) stage.append(snd); if (window.CSSpeak) stage.append(CSSpeak.widget(w.zh, w.py)); stage.append(answers);
       }
       function finish() {
         head.innerHTML = ""; stage.innerHTML = "";

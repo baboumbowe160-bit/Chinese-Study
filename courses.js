@@ -33,6 +33,7 @@
     r.append(t);
     if (setId) { const wr = b.el("button", "nu-ch", "✍ write"); wr.onclick = e => { e.stopPropagation(); if (window.CSTab) CSTab("p"); setTimeout(() => window.CSWrite && CSWrite.open(setId, w.zh), 30); }; r.append(wr); }
     r.append(b.sayBtn(btn => say(w.zh, btn), "Listen: " + w.zh));
+    if (window.CSSpeak && !/[A-Za-z0-9]/.test(w.zh) && w.zh.length <= 6) { const sw = CSSpeak.widget(w.zh, w.py, null, true); t.append(sw.querySelector(".sp-out")); r.append(sw); }
     return r;
   }
   function lineRow(l) {

@@ -292,3 +292,18 @@ body[data-tab="b"] .top::before,body[data-tab="u"] .top::before{animation:floaty
 /* flashcard deck chooser: wrap to two rows so all six decks fit */
 .fc-root .crs-seg{display:flex;flex-wrap:wrap;gap:6px;border-radius:20px;padding:6px}
 .fc-root .crs-seg .crs-segb{flex:1 1 30%;min-width:0;padding:8px 4px;font-size:13px;white-space:normal;line-height:1.2}
+
+/* pronunciation check */
+.sp-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0}
+.sp-btn{border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;color:#fff;background:#c8423a;box-shadow:0 4px 12px rgba(200,66,58,.28)}
+.sp-btn.on{animation:sppulse 1s infinite;background:#e0554c}
+@keyframes sppulse{50%{box-shadow:0 0 0 10px rgba(200,66,58,.18)}}
+.sp-out{font-size:14px;text-align:center;line-height:1.4;min-height:1.2em}
+.sp-out.yes{color:#1b7a3a;font-weight:700}.sp-out.mid{color:#a56a00;font-weight:700}.sp-out.no{color:#b3261e}
+.sp-small{flex-direction:row;flex-wrap:wrap;margin:0;gap:6px;justify-content:flex-start}
+.sp-small .sp-btn{padding:6px 12px;font-size:15px}
+.sp-small .sp-out{flex-basis:100%;text-align:left;font-size:13px}
+.sp-note{font-size:12px;color:#8a7f78;text-align:center;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.sp-btn.on{animation:none}}
+.fc-speak{display:block;width:100%;margin-top:10px;background:#ffe9d6;color:#8a3b12}
+.sp-card{margin-bottom:6px}
